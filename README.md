@@ -51,6 +51,89 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/internal/health` | `GET` | [Internal Health](./profile/internal-health.md) | JWKS cache age and debugging telemetry | [internal-health.md](./profile/internal-health.md) |
 | `/docs` | `GET` | [Swagger UI](./profile/docs.md) | Interactive OpenAPI 3.1 documentation | [docs.md](./profile/docs.md) |
 
+#### Social, Comments, Saves, Hashtags & Explore (`core-api` — `social/`)
+
+| Route | Method | Title | Description | Documentation |
+|---|---|---|---|---|
+| `/posts/:id/comments` | `POST` | [Create Comment](./social/comment-create.md) | Create top-level comment or threaded reply (`parentCommentId`) | [comment-create.md](./social/comment-create.md) |
+| `/comments/:id` | `PATCH` | [Edit Comment](./social/comment-edit.md) | Edit comment body (author only) | [comment-edit.md](./social/comment-edit.md) |
+| `/comments/:id` | `DELETE` | [Delete Comment](./social/comment-delete.md) | Delete comment or mask into placeholder if replies exist | [comment-delete.md](./social/comment-delete.md) |
+| `/comments/:id/like` | `POST` | [Like Comment](./social/comment-like.md) | Like a comment (idempotent) | [comment-like.md](./social/comment-like.md) |
+| `/comments/:id/like` | `DELETE` | [Unlike Comment](./social/comment-unlike.md) | Unlike a comment (idempotent) | [comment-unlike.md](./social/comment-unlike.md) |
+| `/comments/:id/replies` | `GET` | [List Comment Replies](./social/comment-replies-list.md) | Paginated replies with batch-loaded emoji reactions | [comment-replies-list.md](./social/comment-replies-list.md) |
+| `/posts/:id/comments/:commentId/pin` | `POST` | [Pin Comment](./social/comment-pin.md) | Pin comment to post (author only, max 3) | [comment-pin.md](./social/comment-pin.md) |
+| `/posts/:id/comments/:commentId/pin` | `DELETE` | [Unpin Comment](./social/comment-unpin.md) | Unpin comment from post | [comment-unpin.md](./social/comment-unpin.md) |
+| `/comments/:id/reactions/:emoji` | `PUT` | [Add Comment Reaction](./social/comment-reactions-put.md) | Add emoji reaction to comment (60/min) | [comment-reactions-put.md](./social/comment-reactions-put.md) |
+| `/comments/:id/reactions/:emoji` | `DELETE` | [Remove Comment Reaction](./social/comment-reactions-delete.md) | Remove caller's emoji reaction (60/min) | [comment-reactions-delete.md](./social/comment-reactions-delete.md) |
+| `/comments/:id/reactions` | `GET` | [Get Comment Reactions](./social/comment-reactions-get.md) | Aggregated reaction summary (120/min) | [comment-reactions-get.md](./social/comment-reactions-get.md) |
+| `/posts/:id/save` | `POST` | [Save Post](./social/post-save.md) | Bookmark a post (idempotent) | [post-save.md](./social/post-save.md) |
+| `/posts/:id/save` | `DELETE` | [Unsave Post](./social/post-unsave.md) | Remove post bookmark | [post-unsave.md](./social/post-unsave.md) |
+| `/reels/:id/save` | `POST` | [Save Reel](./social/reel-save.md) | Bookmark a reel (idempotent) | [reel-save.md](./social/reel-save.md) |
+| `/reels/:id/save` | `DELETE` | [Unsave Reel](./social/reel-unsave.md) | Remove reel bookmark | [reel-unsave.md](./social/reel-unsave.md) |
+| `/comments/:id/save` | `POST` | [Save Comment](./social/comment-save.md) | Bookmark a comment (idempotent) | [comment-save.md](./social/comment-save.md) |
+| `/comments/:id/save` | `DELETE` | [Unsave Comment](./social/comment-unsave.md) | Remove comment bookmark | [comment-unsave.md](./social/comment-unsave.md) |
+| `/users/me/saved/posts` | `GET` | [List Saved Posts](./social/saved-posts-list.md) | Paginated saved posts sorted by `savedAt` DESC | [saved-posts-list.md](./social/saved-posts-list.md) |
+| `/users/me/saved/reels` | `GET` | [List Saved Reels](./social/saved-reels-list.md) | Paginated saved reels sorted by `savedAt` DESC | [saved-reels-list.md](./social/saved-reels-list.md) |
+| `/users/me/saved/comments` | `GET` | [List Saved Comments](./social/saved-comments-list.md) | Paginated saved comments sorted by `savedAt` DESC | [saved-comments-list.md](./social/saved-comments-list.md) |
+| `/share` | `POST` | [Share Content](./social/content-share.md) | Record share (24h dedup) and return canonical URL | [content-share.md](./social/content-share.md) |
+| `/hashtags/:tag/posts` | `GET` | [List Posts by Hashtag](./social/hashtag-posts.md) | Posts matching hashtag sorted DESC | [hashtag-posts.md](./social/hashtag-posts.md) |
+| `/hashtags/trending` | `GET` | [Get Trending Hashtags](./social/hashtag-trending.md) | Top hashtags over last 7 days | [hashtag-trending.md](./social/hashtag-trending.md) |
+| `/users/:userId/follow` | `POST` | [Follow User](./social/follow-user.md) | Follow user with `X-Follow-Source` attribution header | [follow-user.md](./social/follow-user.md) |
+| `/explore/trending` | `GET` | [Explore Trending Content](./social/explore-trending.md) | Trending posts/reels ranked by engagement velocity | [explore-trending.md](./social/explore-trending.md) |
+| `/users/:userId/stats` | `GET` | [Get User Public Stats](./social/user-stats-public.md) | Aggregate public user stats respecting privacy/blocks | [user-stats-public.md](./social/user-stats-public.md) |
+| `/users/me/stats` | `GET` | [Get My Stats](./social/user-stats-me.md) | Aggregate public + private user stats | [user-stats-me.md](./social/user-stats-me.md) |
+| `/explore/suggestions` | `GET` | [Explore Creator Suggestions](./social/explore-suggestions.md) | Friend-of-friend, interest, and popular creator suggestions | [explore-suggestions.md](./social/explore-suggestions.md) |
+| `/search/social` | `GET` | [Search Social Content](./social/search-social.md) | Search public posts and reels via Meilisearch | [search-social.md](./social/search-social.md) |
+
+#### Creator Analytics, Beacons, Exports & Scheduled Reports (`core-api` — `analytics/`)
+
+| Route | Method | Title | Description | Documentation |
+|---|---|---|---|---|
+| `/analytics/impression` | `POST` | [Record Impression](./analytics/analytics-impression.md) | Record content impression (24h dedup, 300/min) | [analytics-impression.md](./analytics/analytics-impression.md) |
+| `/analytics/view-start` | `POST` | [Start Watch View](./analytics/analytics-view-start.md) | Start reel/story watch session | [analytics-view-start.md](./analytics/analytics-view-start.md) |
+| `/analytics/view-heartbeat` | `POST` | [Send View Heartbeat](./analytics/analytics-view-heartbeat.md) | Update `watchedSeconds` on active view session | [analytics-view-heartbeat.md](./analytics/analytics-view-heartbeat.md) |
+| `/analytics/view-end` | `POST` | [End Watch View](./analytics/analytics-view-end.md) | Finalize watch session and completion state | [analytics-view-end.md](./analytics/analytics-view-end.md) |
+| `/analytics/profile-visit` | `POST` | [Record Profile Visit](./analytics/analytics-profile-visit.md) | Record profile visit (6h dedup) | [analytics-profile-visit.md](./analytics/analytics-profile-visit.md) |
+| `/analytics/me/overview` | `GET` | [Creator Overview](./analytics/analytics-overview.md) | Aggregated overview, daily activity, and deltas | [analytics-overview.md](./analytics/analytics-overview.md) |
+| `/analytics/me/posts` | `GET` | [Creator Posts Analytics](./analytics/analytics-posts.md) | Per-post analytics sorted DESC | [analytics-posts.md](./analytics/analytics-posts.md) |
+| `/analytics/me/reels` | `GET` | [Creator Reels Analytics](./analytics/analytics-reels.md) | Per-reel watch and completion metrics | [analytics-reels.md](./analytics/analytics-reels.md) |
+| `/analytics/me/stories` | `GET` | [Creator Stories Analytics](./analytics/analytics-stories.md) | Per-story viewer, tap, exit, and reply metrics | [analytics-stories.md](./analytics/analytics-stories.md) |
+| `/analytics/me/content/:contentType/:contentId` | `GET` | [Content Deep Dive](./analytics/analytics-content-detail.md) | Daily time series for an owned content item | [analytics-content-detail.md](./analytics/analytics-content-detail.md) |
+| `/analytics/me/audience` | `GET` | [Creator Audience Analytics](./analytics/analytics-audience.md) | Follower growth, active hours, and heatmap | [analytics-audience.md](./analytics/analytics-audience.md) |
+| `/analytics/me/content/:contentType/:contentId/depth` | `GET` | [Engagement Depth](./analytics/analytics-depth.md) | Granular breakdown, `discussionScore`, and top commenters | [analytics-depth.md](./analytics/analytics-depth.md) |
+| `/analytics/me/content/:contentType/:contentId/curve` | `GET` | [Retention & Engagement Curve](./analytics/analytics-curve.md) | 10% retention curve or 7d hourly post curve | [analytics-curve.md](./analytics/analytics-curve.md) |
+| `/analytics/me/content/:contentType/:contentId/traffic` | `GET` | [Traffic Attribution](./analytics/analytics-traffic.md) | Impressions and engagements by traffic source | [analytics-traffic.md](./analytics/analytics-traffic.md) |
+| `/analytics/me/content/:contentType/:contentId/compare` | `GET` | [Cohort Comparison](./analytics/analytics-compare.md) | Compare against `previous_post`, `7d_ago`, or `30d_ago` | [analytics-compare.md](./analytics/analytics-compare.md) |
+| `/analytics/me/content/:contentType/:contentId/speed` | `GET` | [Engagement Speed](./analytics/analytics-speed.md) | Time to first engagement and half-life rating | [analytics-speed.md](./analytics/analytics-speed.md) |
+| `/analytics/me/content/:contentType/:contentId/decay` | `GET` | [Content Decay](./analytics/analytics-decay.md) | Engagement distribution across age buckets | [analytics-decay.md](./analytics/analytics-decay.md) |
+| `/analytics/me/hashtags` | `GET` | [Hashtag Performance](./analytics/analytics-hashtags.md) | Hashtag engagement relative to creator baseline | [analytics-hashtags.md](./analytics/analytics-hashtags.md) |
+| `/analytics/me/best-time` | `GET` | [Best Time to Post](./analytics/analytics-best-time.md) | Content-type-aware top posting hours | [analytics-best-time.md](./analytics/analytics-best-time.md) |
+| `/analytics/me/audience/growth` | `GET` | [Audience Growth](./analytics/analytics-audience-growth.md) | Daily/weekly/monthly growth, churn, and retention | [analytics-audience-growth.md](./analytics/analytics-audience-growth.md) |
+| `/analytics/me/audience/activity` | `GET` | [Audience Activity](./analytics/analytics-audience-activity.md) | Follower activity by hour, weekday, and peak window | [analytics-audience-activity.md](./analytics/analytics-audience-activity.md) |
+| `/analytics/me/audience/sources` | `GET` | [Audience Sources](./analytics/analytics-audience-sources.md) | Follower growth attribution and daily source trend | [analytics-audience-sources.md](./analytics/analytics-audience-sources.md) |
+| `/analytics/me/audience/sources` | `GET` | [Follower Sources](./analytics/analytics-follower-sources.md) | `follow_sources` attribution breakdown (`X-Follow-Source`) | [analytics-follower-sources.md](./analytics/analytics-follower-sources.md) |
+| `/analytics/me/export/csv` | `GET` | [Export Creator CSV](./analytics/analytics-export-csv.md) | Download creator analytics CSV (5/day) | [analytics-export-csv.md](./analytics/analytics-export-csv.md) |
+| `/analytics/me/export/pdf` | `GET` | [Export Creator PDF](./analytics/analytics-export-pdf.md) | Download creator analytics PDF report (3/day) | [analytics-export-pdf.md](./analytics/analytics-export-pdf.md) |
+| `/admin/analytics/export/csv` | `GET` | [Admin Export CSV](./analytics/admin-export-csv.md) | Download platform analytics CSV (admin) | [admin-export-csv.md](./analytics/admin-export-csv.md) |
+| `/admin/analytics/export/bulk` | `POST` | [Admin Bulk Export](./analytics/admin-export-bulk.md) | Bulk export `users`, `content`, or `moderation` CSV (2/day, admin) | [admin-export-bulk.md](./analytics/admin-export-bulk.md) |
+| `/analytics/me/reports/schedules` | `GET` | [List Scheduled Reports](./analytics/reports-list.md) | List recurring analytics email schedules | [reports-list.md](./analytics/reports-list.md) |
+| `/analytics/me/reports/schedules` | `POST` | [Create Scheduled Report](./analytics/reports-create.md) | Create weekly/monthly report schedule (max 3 active) | [reports-create.md](./analytics/reports-create.md) |
+| `/analytics/me/reports/schedules/:id` | `PUT` | [Update Scheduled Report](./analytics/reports-update.md) | Update schedule cadence, time, email, or status | [reports-update.md](./analytics/reports-update.md) |
+| `/analytics/me/reports/schedules/:id` | `DELETE` | [Delete Scheduled Report](./analytics/reports-delete.md) | Delete scheduled analytics report | [reports-delete.md](./analytics/reports-delete.md) |
+
+#### Platform Admin Analytics (`core-api` — `admin/`)
+
+| Route | Method | Title | Description | Documentation |
+|---|---|---|---|---|
+| `/admin/analytics/overview` | `GET` | [Admin Overview](./admin/admin-analytics-overview.md) | Platform-wide KPIs, timeline, and comparison deltas | [admin-analytics-overview.md](./admin/admin-analytics-overview.md) |
+| `/admin/analytics/users` | `GET` | [Admin Users Analytics](./admin/admin-analytics-users.md) | DAU/WAU/MAU, retention, cohorts, and demographics | [admin-analytics-users.md](./admin/admin-analytics-users.md) |
+| `/admin/analytics/content` | `GET` | [Admin Content Analytics](./admin/admin-analytics-content.md) | Posts, reels, stories, and top content leaderboard | [admin-analytics-content.md](./admin/admin-analytics-content.md) |
+| `/admin/analytics/chat` | `GET` | [Admin Chat & Voice Analytics](./admin/admin-analytics-chat.md) | Messaging volume, groups, and call duration histograms | [admin-analytics-chat.md](./admin/admin-analytics-chat.md) |
+| `/admin/analytics/moderation` | `GET` | [Admin Moderation Analytics](./admin/admin-analytics-moderation.md) | Reports, resolution SLA, actions, and top moderators | [admin-analytics-moderation.md](./admin/admin-analytics-moderation.md) |
+| `/admin/analytics/features` | `GET` | [Admin Feature Adoption](./admin/admin-analytics-features.md) | Feature adoption rates and daily adoption series | [admin-analytics-features.md](./admin/admin-analytics-features.md) |
+| `/admin/analytics/growth` | `GET` | [Admin Growth Analytics](./admin/admin-analytics-growth.md) | Signup sources, cohorts, viral coefficient, projections | [admin-analytics-growth.md](./admin/admin-analytics-growth.md) |
+| `/admin/analytics/live` | `GET` | [Admin Live Analytics](./admin/admin-analytics-live.md) | Real-time online users, active calls, and 1m/5m/1h counters | [admin-analytics-live.md](./admin/admin-analytics-live.md) |
+
 ---
 
 ### Chat Service (`chat-service`)
