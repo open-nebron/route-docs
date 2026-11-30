@@ -50,6 +50,8 @@ Public aggregate user statistics (and private fields if `userId` matches caller)
 }
 ```
 
+> **Note:** User profile and author objects across `/users/:userId`, `/users/by-username/:username`, `/users/search`, `/feed`, `/posts/*`, `/comments/*`, `/reels/*`, and `/stories` always include `verified: boolean`.
+
 ---
 
 ## Error Responses

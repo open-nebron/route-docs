@@ -133,6 +133,14 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/admin/analytics/features` | `GET` | [Admin Feature Adoption](./admin/admin-analytics-features.md) | Feature adoption rates and daily adoption series | [admin-analytics-features.md](./admin/admin-analytics-features.md) |
 | `/admin/analytics/growth` | `GET` | [Admin Growth Analytics](./admin/admin-analytics-growth.md) | Signup sources, cohorts, viral coefficient, projections | [admin-analytics-growth.md](./admin/admin-analytics-growth.md) |
 | `/admin/analytics/live` | `GET` | [Admin Live Analytics](./admin/admin-analytics-live.md) | Real-time online users, active calls, and 1m/5m/1h counters | [admin-analytics-live.md](./admin/admin-analytics-live.md) |
+| `/verification/request` | `POST` | [Request Verification](./core/verification-request-create.md) | Submit account verification application | [verification-request-create.md](./core/verification-request-create.md) |
+| `/verification/status` | `GET` | [Get Verification Status](./core/verification-status.md) | Check verified status, pending request, or rejection cooldown | [verification-status.md](./core/verification-status.md) |
+| `/verification/request` | `DELETE` | [Cancel Verification](./core/verification-request-cancel.md) | Cancel own pending verification request | [verification-request-cancel.md](./core/verification-request-cancel.md) |
+| `/admin/verification-requests` | `GET` | [List Verification Requests](./admin/verification-requests-list.md) | List pending/reviewed verification requests (admin) | [verification-requests-list.md](./admin/verification-requests-list.md) |
+| `/admin/verification-requests/:id` | `GET` | [Verification Request Detail](./admin/verification-request-detail.md) | Full request detail with requester profile & recent posts (admin) | [verification-request-detail.md](./admin/verification-request-detail.md) |
+| `/admin/verification-requests/:id/approve` | `POST` | [Approve Verification](./admin/verification-request-approve.md) | Approve pending verification request and set `verified: true` (admin) | [verification-request-approve.md](./admin/verification-request-approve.md) |
+| `/admin/verification-requests/:id/reject` | `POST` | [Reject Verification](./admin/verification-request-reject.md) | Reject pending request with reason and 30d cooldown (admin) | [verification-request-reject.md](./admin/verification-request-reject.md) |
+| `/admin/users/:userId/verified` | `DELETE` | [Unverify User](./admin/user-unverify.md) | Remove verification badge from user profile (admin) | [user-unverify.md](./admin/user-unverify.md) |
 
 ---
 

@@ -47,6 +47,9 @@ Profile found and returned successfully.
   "messageRequestPolicy": "known",
   "avatarUrl": "https://media.nebron.com/users/usr_9988776655/avatar/uuid-123.jpg?v=1763428800000",
   "bannerUrl": null,
+  "verified": false,
+  "verifiedAt": null,
+  "verificationCategory": null,
   "createdAt": "2026-11-16T22:30:00.000Z",
   "updatedAt": "2026-11-17T00:00:00.000Z"
 }
