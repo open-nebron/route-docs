@@ -136,6 +136,7 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/verification/request` | `POST` | [Request Verification](./core/verification-request-create.md) | Submit account verification application | [verification-request-create.md](./core/verification-request-create.md) |
 | `/verification/status` | `GET` | [Get Verification Status](./core/verification-status.md) | Check verified status, pending request, or rejection cooldown | [verification-status.md](./core/verification-status.md) |
 | `/verification/request` | `DELETE` | [Cancel Verification](./core/verification-request-cancel.md) | Cancel own pending verification request | [verification-request-cancel.md](./core/verification-request-cancel.md) |
+| `/users/resolve-usernames` | `POST` | [Resolve Usernames](./core/users-resolve-usernames.md) | Internal batch username-to-userId resolution (`INTERNAL_TOKEN`) | [users-resolve-usernames.md](./core/users-resolve-usernames.md) |
 | `/admin/verification-requests` | `GET` | [List Verification Requests](./admin/verification-requests-list.md) | List pending/reviewed verification requests (admin) | [verification-requests-list.md](./admin/verification-requests-list.md) |
 | `/admin/verification-requests/:id` | `GET` | [Verification Request Detail](./admin/verification-request-detail.md) | Full request detail with requester profile & recent posts (admin) | [verification-request-detail.md](./admin/verification-request-detail.md) |
 | `/admin/verification-requests/:id/approve` | `POST` | [Approve Verification](./admin/verification-request-approve.md) | Approve pending verification request and set `verified: true` (admin) | [verification-request-approve.md](./admin/verification-request-approve.md) |
@@ -165,6 +166,8 @@ Port: `4003` | Base URL: `http://localhost:4003`
 | `/conversations/:id/messages` | `POST` | [Send Message](./chat/send-message.md) | Post new message (1–4000 chars) and atomically update unread counts | [send-message.md](./chat/send-message.md) |
 | `/conversations/:id/read` | `POST` | [Mark Read](./chat/mark-read.md) | Update read receipt up to messageId and reset unread counter | [mark-read.md](./chat/mark-read.md) |
 | `/conversations/:id/messages/:messageId` | `DELETE` | [Soft-Delete Message](./chat/delete-message.md) | Soft-delete message (sender-only check) | [delete-message.md](./chat/delete-message.md) |
+| `/users/me/mentions` | `GET` | [List User Mentions](./chat/user-mentions.md) | Paginated messages where the current user was `@mentioned` | [user-mentions.md](./chat/user-mentions.md) |
+| — | `Guide` | [Mention Parsing & Flow](./chat/mention-parsing.md) | `@username` regex, Redis cache, Scylla storage, and cross-service flow | [mention-parsing.md](./chat/mention-parsing.md) |
 | `/ws` | `GET` (WS) | [WebSocket Messaging Protocol](./chat/ws-protocol.md) | Bidirectional real-time messaging, typing indicators, and presence updates | [ws-protocol.md](./chat/ws-protocol.md) |
 | `/ws` (Errors) | `WS` | [WebSocket Close & Error Codes](./chat/ws-errors.md) | Specification of close codes (4401, 4403, 4408, 4409) and error frames | [ws-errors.md](./chat/ws-errors.md) |
 | `/internal/channels` | `POST` | [Internal Provision Space Channel](./chat/internal-channels.md) | Idempotent `kind='channel'` conversation provisioning for Space text channels (`INTERNAL_TOKEN`) | [internal-channels.md](./chat/internal-channels.md) |

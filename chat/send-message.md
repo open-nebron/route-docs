@@ -185,3 +185,11 @@ curl -i -X POST http://localhost:4003/conversations/e2f7b8a0-1234-5678-9abc-def0
     "body": "Hey Alex! Working on the new ScyllaDB schema today."
   }'
 ```
+
+---
+
+## Mention Parsing & Storage
+
+- `@username` tokens in `body` are parsed at write time via `parseMentions` (see [mention-parsing.md](./mention-parsing.md)).
+- Resolved `userId`s are stored in `messages.mentions` (`list<uuid>`), indexed in `mentions_by_user`, and returned in `data.mentions`.
+- Emits `chat.message.mentioned` per mentioned member (respecting block filters).

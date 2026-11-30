@@ -400,3 +400,24 @@ When a message frame fails validation, is rate limited, or causes an error witho
 - `empty_message`: Message body is empty or whitespace only
 - `message_too_long`: Message body exceeds 4000 characters
 - `message_not_in_conversation`: Referenced messageId does not exist in the conversation
+
+---
+
+## 6. Mention Parsing & `chat.message.mentioned`
+
+- Inbound `message.send` frames run the same `parseMentions` pipeline as `POST /conversations/:id/messages` (see [mention-parsing.md](./mention-parsing.md)), storing `mentions` on the message and populating `mentions_by_user`.
+- For each mentioned recipient (excluding blocked pairs and non-members), the server publishes a `chat.message.mentioned` frame to `ws:user:{mentionedUserId}`:
+
+```json
+{
+  "type": "chat.message.mentioned",
+  "payload": {
+    "messageId": "04ecb580-ecdf-11f1-8ad2-7665e13571d2",
+    "conversationId": "e2f7b8a0-1234-5678-9abc-def012345678",
+    "conversationName": "Design Team",
+    "mentionedUserId": "11111111-1111-4111-8111-111111111111",
+    "senderId": "22222222-2222-4222-8222-222222222222",
+    "at": "2026-11-30T16:30:00.000Z"
+  }
+}
+```
