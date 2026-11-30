@@ -141,6 +141,16 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/admin/verification-requests/:id/approve` | `POST` | [Approve Verification](./admin/verification-request-approve.md) | Approve pending verification request and set `verified: true` (admin) | [verification-request-approve.md](./admin/verification-request-approve.md) |
 | `/admin/verification-requests/:id/reject` | `POST` | [Reject Verification](./admin/verification-request-reject.md) | Reject pending request with reason and 30d cooldown (admin) | [verification-request-reject.md](./admin/verification-request-reject.md) |
 | `/admin/users/:userId/verified` | `DELETE` | [Unverify User](./admin/user-unverify.md) | Remove verification badge from user profile (admin) | [user-unverify.md](./admin/user-unverify.md) |
+| `/hashtags/:tag/follow` | `POST` | [Follow Hashtag](./social/hashtag-follow.md) | Follow a hashtag (cap 100, idempotent) | [hashtag-follow.md](./social/hashtag-follow.md) |
+| `/hashtags/:tag/follow` | `DELETE` | [Unfollow Hashtag](./social/hashtag-unfollow.md) | Unfollow a hashtag (idempotent) | [hashtag-unfollow.md](./social/hashtag-unfollow.md) |
+| `/hashtags/:tag` | `GET` | [Get Hashtag Summary](./social/hashtag-get.md) | Public hashtag counts, follow state, and banned status | [hashtag-get.md](./social/hashtag-get.md) |
+| `/users/me/followed-hashtags` | `GET` | [List Followed Hashtags](./social/hashtag-followed-list.md) | List followed hashtags with banned status | [hashtag-followed-list.md](./social/hashtag-followed-list.md) |
+| `/feed/followed-hashtags` | `GET` | [Followed Hashtags Feed](./social/feed-followed-tags.md) | Feed of posts from followed non-banned hashtags | [feed-followed-tags.md](./social/feed-followed-tags.md) |
+| `/feed` | `GET` | [Get Personalized Feed](./social/feed-get.md) | Home feed with optional `includeFollowedTags` blending | [feed-get.md](./social/feed-get.md) |
+| `/admin/hashtags/:tag/ban` | `POST` | [Ban Hashtag](./admin/hashtag-ban.md) | Ban hashtag and queue existing content (admin) | [hashtag-ban.md](./admin/hashtag-ban.md) |
+| `/admin/hashtags/:tag/ban` | `DELETE` | [Unban Hashtag](./admin/hashtag-unban.md) | Unban hashtag (admin) | [hashtag-unban.md](./admin/hashtag-unban.md) |
+| `/admin/hashtags/banned` | `GET` | [List Banned Hashtags](./admin/hashtags-banned-list.md) | List banned hashtags and affected counts (admin) | [hashtags-banned-list.md](./admin/hashtags-banned-list.md) |
+| `/admin/moderation/queue` | `GET` | [List Moderation Queue](./admin/moderation-queue-list.md) | List queued banned-hashtag content (admin) | [moderation-queue-list.md](./admin/moderation-queue-list.md) |
 
 ---
 
