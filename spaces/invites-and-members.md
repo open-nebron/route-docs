@@ -29,10 +29,10 @@ Joins the space associated with `:code`.
 
 ## Member Endpoints
 
-### `GET /spaces/:id/members?limit=50&before=<ISO>`
-Cursor-paginated list of members in the space (requires membership).
-- **Query**: `limit` (1–100, default 50), `before` (ISO timestamp cursor)
-- **Response (`200 OK`)**: `{ "members": [{ "userId", "spaceId", "roles", "nickname", "joinedAt", "timeoutUntil", "isOwner" }], "nextCursor": "<ISO> | null" }`
+### `GET /spaces/:id/members?limit=50&before=<cursor>`
+Cursor-paginated list of members in the space (requires membership), sorted by role hoisting (`isOwner` / role `position` DESC, then `joinedAt` DESC) with enriched identity, `verified`, `online`, `nickname`, `roles`, and `topRole`. See [members-list.md](./members-list.md).
+- **Query**: `limit` (1–100, default 50), `before` (opaque hoisted cursor or ISO timestamp)
+- **Response (`200 OK`)**: `{ "data": [...], "members": [...], "hasMore": boolean, "nextCursor": "<cursor> | null" }`
 
 ### `DELETE /spaces/:id/members/:userId`
 Removes a member from the space:

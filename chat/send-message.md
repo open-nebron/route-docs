@@ -191,5 +191,6 @@ curl -i -X POST http://localhost:4003/conversations/e2f7b8a0-1234-5678-9abc-def0
 ## Mention Parsing & Storage
 
 - `@username` tokens in `body` are parsed at write time via `parseMentions` (see [mention-parsing.md](./mention-parsing.md)).
+- For Space text channels (`kind === "channel"`), `parseChannelMentions` also resolves `@role` (matching role members who can view the channel) and `@everyone` (gated by `MENTION_EVERYONE` permission), and emits a WebSocket `space.mention` frame to mentioned users (with `muted` status from `space_mutes`).
 - Resolved `userId`s are stored in `messages.mentions` (`list<uuid>`), indexed in `mentions_by_user`, and returned in `data.mentions`.
-- Emits `chat.message.mentioned` per mentioned member (respecting block filters).
+- Emits `chat.message.mentioned` per mentioned member (respecting bidirectional block filters across DMs, groups, and space channels).

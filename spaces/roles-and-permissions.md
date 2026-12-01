@@ -28,6 +28,7 @@ Bitfield role management and effective permission evaluation backed by `@nebron/
 | `17` | `VIDEO` | `131072` | Voice Channel |
 | `18` | `MUTE_MEMBERS` | `262144` | Voice Channel |
 | `19` | `DEAFEN_MEMBERS` | `524288` | Voice Channel |
+| `20` | `MANAGE_NICKNAMES` | `1048576` | Space |
 
 ### Evaluation Order (`resolvePermissions`)
 1. Owners receive `ALL_PERMISSIONS`.
