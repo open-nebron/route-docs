@@ -86,6 +86,7 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/users/me/follow-requests/:id/cancel` | `POST` | [Cancel Follow Request](./social/follow-request-cancel.md) | Silently deny/cancel incoming follow request | [follow-request-cancel.md](./social/follow-request-cancel.md) |
 | `/users/me/follow-requests/:id` | `DELETE` | [Withdraw Follow Request](./social/follow-request-withdraw.md) | Withdraw own pending outgoing follow request | [follow-request-withdraw.md](./social/follow-request-withdraw.md) |
 | — | `Guide` | [Privacy Model](./social/privacy-model.md) | Canonical reference for private accounts, visibility rules, and `403 private_account` | [privacy-model.md](./social/privacy-model.md) |
+| — | `Guide` | [Follow Button Flow](./social/follow-button-flow.md) | Frontend `FollowButton` state machine and WebSocket sync | [follow-button-flow.md](./social/follow-button-flow.md) |
 | `/explore/trending` | `GET` | [Explore Trending Content](./social/explore-trending.md) | Trending posts/reels ranked by engagement velocity | [explore-trending.md](./social/explore-trending.md) |
 | `/users/:userId/stats` | `GET` | [Get User Public Stats](./social/user-stats-public.md) | Aggregate public user stats respecting privacy/blocks | [user-stats-public.md](./social/user-stats-public.md) |
 | `/users/me/stats` | `GET` | [Get My Stats](./social/user-stats-me.md) | Aggregate public + private user stats | [user-stats-me.md](./social/user-stats-me.md) |
