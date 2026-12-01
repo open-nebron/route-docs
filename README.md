@@ -249,3 +249,13 @@ Port: `4005` | Base URL: `http://localhost:4005`
 | `/metrics` | `GET` | [Metrics](./spaces/health-and-metrics.md) | Prometheus text exposition placeholder | [health-and-metrics.md](./spaces/health-and-metrics.md) |
 | `/docs` | `GET` | [Swagger UI](./spaces/health-and-metrics.md) | Interactive OpenAPI 3.1 documentation | [health-and-metrics.md](./spaces/health-and-metrics.md) |
 
+---
+
+### Recommendation Service (`recommendation-service`)
+Port: `4006` | Base URL: `http://localhost:4006` | [Overview](./recommendation/README.md)
+
+| Route | Method | Title | Description | Documentation |
+|---|---|---|---|---|
+| `/health` | `GET` | [Service Health](./recommendation/service-health.md) | MongoDB, Redis, JWKS, core-api, and active embeddings provider probe | [service-health.md](./recommendation/service-health.md) |
+| `/docs` | `GET` | Swagger UI | Interactive OpenAPI 3.1 documentation | OpenAPI |
+
