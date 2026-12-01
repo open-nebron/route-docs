@@ -19,23 +19,24 @@ Lists channels in the space ordered by `position` ASC, filtered to channels wher
 - **Response (`200 OK`)**: `{ "channels": [...] }`
 
 ### `POST /spaces/:id/channels`
-Creates a text or voice channel. Requires `MANAGE_CHANNELS` (and validates `categoryId` belongs to `:id` -> `400 invalid_category`).
-For `kind: "text"`, calls `chat-service` `POST /internal/channels` to provision a deterministic `conversationId`. Emits `spaces.channel.created`.
+Creates a channel (`text`, `voice`, `announcement`, or `forum`). Requires `MANAGE_CHANNELS` (and validates `categoryId` belongs to `:id` -> `400 invalid_category`).
+For non-voice channels (`text`, `announcement`, `forum`), calls `chat-service` `POST /internal/channels` to provision a deterministic `conversationId`. For `kind: "announcement"`, automatically denies `@everyone` `SEND_MESSAGES` by default while preserving `VIEW_CHANNEL` and `ADD_REACTIONS`. Emits `spaces.channel.created`.
 
 **Request Body**
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `name` | `string` | Yes | 1–100 chars |
-| `kind` | `'text' \| 'voice'` | Yes | Channel type |
+| `kind` | `'text' \| 'voice' \| 'announcement' \| 'forum'` | Yes | Channel type |
 | `categoryId` | `string \| null` | No | Optional category ObjectId within space |
 | `topic` | `string \| null` | No | Max 500 chars |
 | `position` | `number` | No | Sort order `0–1000` |
+| `slowModeSeconds` | `number` | No | Slow mode cooldown in seconds (`0–21600`, default `0`) |
 | `permissionOverrides` | `Array<{ targetType, targetId, allow, deny }>` | No | Max 100 overrides |
 
 - **Response (`201 Created`)**: `{ "channel": { ... } }`
 
 ### `PATCH /spaces/:id/channels/:chId`
-Updates channel metadata or `permissionOverrides`. Editing metadata requires `MANAGE_CHANNELS`; editing `permissionOverrides` allows `MANAGE_CHANNELS` or `MANAGE_ROLES`. Emits `spaces.channel.updated`.
+Updates channel metadata (including `slowModeSeconds`) or `permissionOverrides`. See [channel-update.md](./channel-update.md).
 - **Response (`200 OK`)**: `{ "channel": { ... } }`
 
 ### `DELETE /spaces/:id/channels/:chId`
