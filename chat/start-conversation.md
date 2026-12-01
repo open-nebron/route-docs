@@ -117,6 +117,19 @@ Missing, expired, untrusted signature, or invalid issuer/audience access token.
 }
 ```
 
+### 403 Forbidden (`dm_not_allowed`)
+Target account is private (`isPrivate: true`), does not follow the caller, and no prior 1:1 conversation exists between them. See [dm-restriction.md](./dm-restriction.md).
+
+```json
+{
+  "error": {
+    "code": "dm_not_allowed",
+    "message": "This user only accepts messages from people they follow",
+    "reason": "private_account_no_mutual_follow"
+  }
+}
+```
+
 ### 429 Too Many Requests (`rate_limit_exceeded`)
 User has exceeded the rate limit threshold of 10 requests per minute.
 
