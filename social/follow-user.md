@@ -34,8 +34,17 @@ None.
 
 ## Response
 
-### 204 No Content
-User followed (or already following).
+### 204 No Content (Public Target or Already Following)
+User followed (or already following — including pre-existing followers when target later switched to private).
+
+### 200 OK (Private Target)
+When the target account has `isPrivate: true` and the caller is not already following:
+```json
+{
+  "status": "requested",
+  "requestId": "6b0e5adad102855c3a3738ae"
+}
+```
 
 ---
 
@@ -48,6 +57,7 @@ User followed (or already following).
 | `401` | `invalid_token` | Missing, expired, or invalid JWT token |
 | `403` | `blocked` | A block exists between caller and target user |
 | `404` | `not_found` | Target user profile does not exist |
+| `409` | `request_pending` | Caller already has a pending follow request to this private user |
 
 ---
 

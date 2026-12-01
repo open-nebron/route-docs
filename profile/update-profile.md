@@ -34,6 +34,7 @@ All fields are optional, but **at least one field must be provided**. Unknown fi
 | `language` | string | In `SUPPORTED_LANGUAGES` | BCP-47 lowercase language code (e.g. `en`, `hi`, `ta`, `te`, etc.) |
 | `theme` | string | `"light" \| "dark" \| "system"` | User UI theme preference |
 | `messageRequestPolicy` | string | `"everyone" \| "known" \| "nobody"` | Message request policy (default: `"known"`) |
+| `isPrivate` | boolean | `true \| false` | Account privacy mode (`true` requires follow requests; `true -> false` auto-approves all pending requests and emits `core.user.privacy_changed`) |
 
 Example Body:
 ```json

@@ -78,7 +78,13 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/share` | `POST` | [Share Content](./social/content-share.md) | Record share (24h dedup) and return canonical URL | [content-share.md](./social/content-share.md) |
 | `/hashtags/:tag/posts` | `GET` | [List Posts by Hashtag](./social/hashtag-posts.md) | Posts matching hashtag sorted DESC | [hashtag-posts.md](./social/hashtag-posts.md) |
 | `/hashtags/trending` | `GET` | [Get Trending Hashtags](./social/hashtag-trending.md) | Top hashtags over last 7 days | [hashtag-trending.md](./social/hashtag-trending.md) |
-| `/users/:userId/follow` | `POST` | [Follow User](./social/follow-user.md) | Follow user with `X-Follow-Source` attribution header | [follow-user.md](./social/follow-user.md) |
+| `/users/:userId/follow` | `POST` | [Follow User](./social/follow-user.md) | Follow user (or create follow request if target is private) | [follow-user.md](./social/follow-user.md) |
+| `/users/:userId/follow-status` | `GET` | [Get Follow Status](./social/follow-status.md) | Get follow and pending-request status between viewer and target | [follow-status.md](./social/follow-status.md) |
+| `/users/me/follow-requests` | `GET` | [Incoming Follow Requests](./social/follow-requests-incoming.md) | List pending incoming follow requests | [follow-requests-incoming.md](./social/follow-requests-incoming.md) |
+| `/users/me/follow-requests/sent` | `GET` | [Sent Follow Requests](./social/follow-requests-sent.md) | List pending outgoing follow requests | [follow-requests-sent.md](./social/follow-requests-sent.md) |
+| `/users/me/follow-requests/:id/approve` | `POST` | [Approve Follow Request](./social/follow-request-approve.md) | Approve incoming follow request and create follow | [follow-request-approve.md](./social/follow-request-approve.md) |
+| `/users/me/follow-requests/:id/cancel` | `POST` | [Cancel Follow Request](./social/follow-request-cancel.md) | Silently deny/cancel incoming follow request | [follow-request-cancel.md](./social/follow-request-cancel.md) |
+| `/users/me/follow-requests/:id` | `DELETE` | [Withdraw Follow Request](./social/follow-request-withdraw.md) | Withdraw own pending outgoing follow request | [follow-request-withdraw.md](./social/follow-request-withdraw.md) |
 | `/explore/trending` | `GET` | [Explore Trending Content](./social/explore-trending.md) | Trending posts/reels ranked by engagement velocity | [explore-trending.md](./social/explore-trending.md) |
 | `/users/:userId/stats` | `GET` | [Get User Public Stats](./social/user-stats-public.md) | Aggregate public user stats respecting privacy/blocks | [user-stats-public.md](./social/user-stats-public.md) |
 | `/users/me/stats` | `GET` | [Get My Stats](./social/user-stats-me.md) | Aggregate public + private user stats | [user-stats-me.md](./social/user-stats-me.md) |
