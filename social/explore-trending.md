@@ -83,3 +83,9 @@ Expected response snippet:
 - [Explore Creator Suggestions](./explore-suggestions.md)
 - [Search Social Content](./search-social.md)
 - [Get Trending Hashtags](./hashtag-trending.md)
+
+---
+
+## Privacy Visibility
+
+- Excludes all posts and reels authored by private accounts (`isPrivate: true`). See [privacy-model.md](./privacy-model.md).

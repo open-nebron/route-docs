@@ -85,3 +85,9 @@ Expected response snippet:
 
 - [Get Trending Hashtags](./hashtag-trending.md)
 - [Get Hashtag Performance](../analytics/analytics-hashtags.md)
+
+---
+
+## Privacy Visibility
+
+- Excludes posts authored by private accounts unless the viewer follows the author (or is an admin). See [privacy-model.md](./privacy-model.md).

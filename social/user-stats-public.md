@@ -82,3 +82,9 @@ Expected response snippet:
 
 - [Get My Stats](./user-stats-me.md)
 - [Follow User](./follow-user.md)
+
+---
+
+## Privacy Visibility
+
+- Returns `403 private_account` (with header `X-Private-Account: 1`) if the target account is private and the viewer is not a follower (or self/admin). See [privacy-model.md](./privacy-model.md).

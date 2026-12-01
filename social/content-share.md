@@ -84,3 +84,9 @@ Expected response snippet:
 
 - [Record Impression](../analytics/analytics-impression.md)
 - [Get Content Traffic Attribution](../analytics/analytics-traffic.md)
+
+---
+
+## Privacy Visibility
+
+- Returns `403 private_account` (with header `X-Private-Account: 1`) if the content owner's account is private and the viewer is not a follower (or admin). See [privacy-model.md](./privacy-model.md).

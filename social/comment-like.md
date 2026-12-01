@@ -64,3 +64,9 @@ Expected response: `HTTP/1.1 204 No Content`.
 
 - [Unlike Comment](./comment-unlike.md)
 - [Add Comment Reaction](./comment-reactions-put.md)
+
+---
+
+## Privacy Visibility
+
+- Returns `403 private_account` (with header `X-Private-Account: 1`) if the parent post/reel author's account is private and the viewer is not a follower (or admin). See [privacy-model.md](./privacy-model.md).

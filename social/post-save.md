@@ -63,3 +63,9 @@ Expected response: `HTTP/1.1 204 No Content`.
 
 - [Unsave Post](./post-unsave.md)
 - [List Saved Posts](./saved-posts-list.md)
+
+---
+
+## Privacy Visibility
+
+- Returns `403 private_account` (with header `X-Private-Account: 1`) if the target author's account is private and the viewer is not a follower (or admin). See [privacy-model.md](./privacy-model.md).

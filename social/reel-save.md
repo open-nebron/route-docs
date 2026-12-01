@@ -63,3 +63,9 @@ Expected response: `HTTP/1.1 204 No Content`.
 
 - [Unsave Reel](./reel-unsave.md)
 - [List Saved Reels](./saved-reels-list.md)
+
+---
+
+## Privacy Visibility
+
+- Returns `403 private_account` (with header `X-Private-Account: 1`) if the reel author's account is private and the viewer is not a follower (or admin). See [privacy-model.md](./privacy-model.md).

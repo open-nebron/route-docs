@@ -81,3 +81,9 @@ Expected response snippet:
 
 - [Explore Trending Content](./explore-trending.md)
 - [List Posts by Hashtag](./hashtag-posts.md)
+
+---
+
+## Privacy Visibility
+
+- Excludes posts and reels authored by private accounts unless the viewer follows the author (applied via `excludeAuthorIds` before Meilisearch query). Tradeoff: excludes non-followed private author IDs at query time without storing follower graphs in Meilisearch. See [privacy-model.md](./privacy-model.md).
