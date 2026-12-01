@@ -269,6 +269,11 @@ Port: `4006` | Base URL: `http://localhost:4006` | [Overview](./recommendation/R
 | `/recommendations/feed` | `GET` | [Personalized Feed](./recommendation/feed-get.md) | Blended ML feed (`40/30/20/10`) with cold-start fallback & B2 privacy | [feed-get.md](./recommendation/feed-get.md) |
 | `/recommendations/users` | `GET` | [User Suggestions](./recommendation/users-get.md) | Friends-of-friends, similar interests, and popular user suggestions | [users-get.md](./recommendation/users-get.md) |
 | `/recommendations/similar-content` | `GET` | [Similar Content](./recommendation/similar-content-get.md) | Cosine-similar posts or reels respecting B2 privacy | [similar-content-get.md](./recommendation/similar-content-get.md) |
+| `/admin/config` | `GET`, `PATCH` | [Admin Config](./recommendation/admin-config.md) | View/override feed blend weights, threshold, and TTL (`INTERNAL_TOKEN`) | [admin-config.md](./recommendation/admin-config.md) |
+| `/admin/cache/invalidate` | `POST` | [Invalidate Cache](./recommendation/admin-cache-invalidate.md) | Clear Redis caches by scope via `SCAN` (`INTERNAL_TOKEN`) | [admin-cache-invalidate.md](./recommendation/admin-cache-invalidate.md) |
+| `/admin/jobs/run` | `POST` | [Trigger Batch Job](./recommendation/admin-jobs-run.md) | Run `affinity`, `similarity`, or `embeddings` job immediately (`INTERNAL_TOKEN`) | [admin-jobs-run.md](./recommendation/admin-jobs-run.md) |
+| `/admin/stats` | `GET` | [Admin Stats](./recommendation/admin-stats.md) | Embedding, interaction, affinity/similarity, and hit-rate metrics (`INTERNAL_TOKEN`) | [admin-stats.md](./recommendation/admin-stats.md) |
+| `Integration` | `Guide` | [Web Integration](./recommendation/integration.md) | Frontend hooks, fallback behavior, and server-side admin proxy | [integration.md](./recommendation/integration.md) |
 | `/health` | `GET` | [Service Health](./recommendation/service-health.md) | MongoDB, Redis, JWKS, core-api, and active embeddings provider probe | [service-health.md](./recommendation/service-health.md) |
 | `/docs` | `GET` | Swagger UI | Interactive OpenAPI 3.1 documentation | OpenAPI |
 
