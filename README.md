@@ -162,6 +162,16 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/admin/hashtags/banned` | `GET` | [List Banned Hashtags](./admin/hashtags-banned-list.md) | List banned hashtags and affected counts (admin) | [hashtags-banned-list.md](./admin/hashtags-banned-list.md) |
 | `/admin/moderation/queue` | `GET` | [List Moderation Queue](./admin/moderation-queue-list.md) | List queued banned-hashtag content (admin) | [moderation-queue-list.md](./admin/moderation-queue-list.md) |
 
+#### Internal Service Endpoints (`core-api` — `internal/`, `INTERNAL_TOKEN` required)
+
+| Route | Method | Title | Description | Documentation |
+|---|---|---|---|---|
+| `/internal/users/following-ids` | `POST` | [Following IDs](./internal/users-following-ids.md) | List followed user IDs for a viewer | [users-following-ids.md](./internal/users-following-ids.md) |
+| `/internal/users/blocked-ids` | `POST` | [Blocked IDs](./internal/users-blocked-ids.md) | Union of users blocked by or blocking a viewer | [users-blocked-ids.md](./internal/users-blocked-ids.md) |
+| `/internal/content/batch` | `POST` | [Content Batch](./internal/content-batch.md) | Batch lookup of posts and reels with `isPrivate` flags | [content-batch.md](./internal/content-batch.md) |
+| `/internal/users/batch` | `POST` | [Users Batch](./internal/users-batch.md) | Batch lookup of user profile summaries | [users-batch.md](./internal/users-batch.md) |
+| `/internal/trending` | `POST` | [Internal Trending](./internal/trending.md) | Trending public posts and reels for recommendation fallback/blend | [trending.md](./internal/trending.md) |
+
 ---
 
 ### Chat Service (`chat-service`)
@@ -256,6 +266,9 @@ Port: `4006` | Base URL: `http://localhost:4006` | [Overview](./recommendation/R
 
 | Route | Method | Title | Description | Documentation |
 |---|---|---|---|---|
+| `/recommendations/feed` | `GET` | [Personalized Feed](./recommendation/feed-get.md) | Blended ML feed (`40/30/20/10`) with cold-start fallback & B2 privacy | [feed-get.md](./recommendation/feed-get.md) |
+| `/recommendations/users` | `GET` | [User Suggestions](./recommendation/users-get.md) | Friends-of-friends, similar interests, and popular user suggestions | [users-get.md](./recommendation/users-get.md) |
+| `/recommendations/similar-content` | `GET` | [Similar Content](./recommendation/similar-content-get.md) | Cosine-similar posts or reels respecting B2 privacy | [similar-content-get.md](./recommendation/similar-content-get.md) |
 | `/health` | `GET` | [Service Health](./recommendation/service-health.md) | MongoDB, Redis, JWKS, core-api, and active embeddings provider probe | [service-health.md](./recommendation/service-health.md) |
 | `/docs` | `GET` | Swagger UI | Interactive OpenAPI 3.1 documentation | OpenAPI |
 
