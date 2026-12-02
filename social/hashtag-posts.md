@@ -31,6 +31,7 @@ Returns non-deleted posts matching a hashtag, sorted by `createdAt` descending, 
 |---|---|---|---|---|
 | `limit` | `integer` | No | `1`–`50` (default `20`) | Maximum number of posts to return |
 | `before` | `string` | No | ISO 8601 `date-time` | Cursor timestamp for older posts |
+| `tab` | `string` | No | `"recent" \| "top" \| "media"` (default `"recent"`) | Sort or filter mode (`top` ranks by engagement, `media` returns image posts only) |
 
 ---
 

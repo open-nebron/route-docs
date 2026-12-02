@@ -25,7 +25,7 @@ Returns trending posts or reels ranked by engagement velocity over the selected 
 | Parameter | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `type` | `string` | No | `"posts" \| "reels"` (default `"posts"`) | Content type to rank |
-| `period` | `string` | No | `"24h" \| "7d"` (default `"7d"`) | Lookback window |
+| `period` | `string` | No | `"24h" \| "7d" \| "30d"` (default `"7d"`) | Lookback window |
 | `limit` | `integer` | No | `1`–`50` (default `20`) | Maximum number of trending items |
 
 ---

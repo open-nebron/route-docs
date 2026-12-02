@@ -87,3 +87,9 @@ Expected response snippet:
 ## Privacy Visibility
 
 - Excludes posts and reels authored by private accounts unless the viewer follows the author (applied via `excludeAuthorIds` before Meilisearch query). Tradeoff: excludes non-followed private author IDs at query time without storing follower graphs in Meilisearch. See [privacy-model.md](./privacy-model.md).
+
+---
+
+## Client Tab Filters (`/search` & `Cmd+K`)
+
+- Web global search combines this endpoint (`type="posts"` and `type="reels"`) with user search (`GET /users/search`), hashtag lookup (`GET /hashtags/trending`), and public spaces discovery (`GET /spaces/discover`) across tabs: `all`, `users`, `posts`, `reels`, `hashtags`, and `spaces` (`/search?q=<query>&tab=<tab>`).
