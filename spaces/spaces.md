@@ -71,7 +71,7 @@ Returns space metadata, categories, channels visible to the caller (`VIEW_CHANNE
 ---
 
 ### 4. `PATCH /spaces/:id`
-Updates space metadata. Requires `MANAGE_SPACE` permission or ownership. Emits `spaces.space.updated`.
+Updates space metadata, visibility, or category. Requires `MANAGE_SPACE` permission or ownership. Emits `spaces.space.updated` and logs `space_updated` to the audit log.
 
 **Request Body** (at least one field required)
 | Field | Type | Constraints |
@@ -80,6 +80,8 @@ Updates space metadata. Requires `MANAGE_SPACE` permission or ownership. Emits `
 | `description` | `string \| null` | Max 500 chars |
 | `iconKey` | `string \| null` | Max 256 chars |
 | `bannerKey` | `string \| null` | Max 256 chars |
+| `visibility` | `"public" \| "unlisted" \| "private"` | Controls directory visibility and join request flow (default `"unlisted"`) |
+| `category` | `string \| null` | Discovery category tag (max 40 chars) |
 
 **Response (`200 OK`)**: `{ "space": { ... } }`
 

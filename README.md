@@ -229,9 +229,12 @@ Port: `4005` | Base URL: `http://localhost:4005`
 | Route | Method | Title | Description | Documentation |
 |---|---|---|---|---|
 | `/spaces` | `POST` | [Create Space](./spaces/spaces.md) | Create space, `@everyone` role, default categories, `#general` text & `General` voice channels | [spaces.md](./spaces/spaces.md) |
+| `/spaces/from-template` | `POST` | [Create from Template](./spaces/from-template.md) | Create pre-configured space (`gaming`, `community`, `study`, `team`) | [from-template.md](./spaces/from-template.md) |
+| `/spaces/discover` | `GET` | [Discover Public Spaces](./spaces/discover.md) | Searchable public space directory sorted by `memberCount` | [discover.md](./spaces/discover.md) |
+| `/spaces/:id/preview` | `GET` | [Space Preview](./spaces/discover.md) | Non-member space summary with join/pending state | [discover.md](./spaces/discover.md) |
 | `/spaces` | `GET` | [List Spaces](./spaces/spaces.md) | List all spaces where caller is a member | [spaces.md](./spaces/spaces.md) |
 | `/spaces/:id` | `GET` | [Get Space Detail](./spaces/spaces.md) | Fetch space metadata, visible channels, categories, roles, and `myPermissions` | [spaces.md](./spaces/spaces.md) |
-| `/spaces/:id` | `PATCH` | [Edit Space](./spaces/spaces.md) | Update space name, description, `iconKey`, `bannerKey` (`MANAGE_SPACE`) | [spaces.md](./spaces/spaces.md) |
+| `/spaces/:id` | `PATCH` | [Update Space & Visibility](./spaces/space-update.md) | Update `name`, `description`, `iconKey`, `bannerKey`, `visibility`, `category` (`MANAGE_SPACE`) | [space-update.md](./spaces/space-update.md) |
 | `/spaces/:id` | `DELETE` | [Delete Space](./spaces/spaces.md) | Owner-only cascading deletion of space and all child collections | [spaces.md](./spaces/spaces.md) |
 | `/spaces/:id/invites` | `POST` | [Create Invite](./spaces/invites-and-members.md) | Generate invite code with optional `maxUses` and `expiresInHours` (`CREATE_INVITES`) | [invites-and-members.md](./spaces/invites-and-members.md) |
 | `/spaces/:id/invites` | `GET` | [List Invites](./spaces/invites-and-members.md) | List invites and usage stats (`MANAGE_SPACE`) | [invites-and-members.md](./spaces/invites-and-members.md) |
@@ -285,6 +288,18 @@ Port: `4005` | Base URL: `http://localhost:4005`
 | `/internal/spaces/:id/afk` | `GET` | [Internal AFK Config](./spaces/afk-update.md) | Fetch AFK channel config (`INTERNAL_TOKEN`) | [afk-update.md](./spaces/afk-update.md) |
 | `/users/me/voice-preferences` | `GET`, `PATCH` | [User Voice Preferences](./spaces/voice-preferences.md) | Read/update Push-to-Talk & AFK opt-out preferences | [voice-preferences.md](./spaces/voice-preferences.md) |
 | `/internal/users/:userId/voice-preferences` | `GET` | [Internal Voice Preferences](./spaces/voice-preferences.md) | Fetch user PTT & AFK preferences (`INTERNAL_TOKEN`) | [voice-preferences.md](./spaces/voice-preferences.md) |
+| `/spaces/:id/request-join` | `POST` | [Request Join Space](./spaces/request-join.md) | Auto-join public space or request admission to private space | [request-join.md](./spaces/request-join.md) |
+| `/spaces/:id/join-requests` | `GET` | [List Join Requests](./spaces/join-requests-list.md) | List join requests filtered by status (`MANAGE_SPACE`) | [join-requests-list.md](./spaces/join-requests-list.md) |
+| `/spaces/:id/join-requests/:requestId/approve` | `POST` | [Approve Join Request](./spaces/join-request-approve.md) | Approve join request and admit member (`MANAGE_SPACE`) | [join-request-approve.md](./spaces/join-request-approve.md) |
+| `/spaces/:id/join-requests/:requestId/reject` | `POST` | [Reject Join Request](./spaces/join-request-reject.md) | Reject join request with optional reason (`MANAGE_SPACE`) | [join-request-reject.md](./spaces/join-request-reject.md) |
+| `/spaces/:id/audit-log` | `GET` | [Space Audit Log](./spaces/audit-log.md) | Query 90-day governance & moderation audit entries (`MANAGE_SPACE`) | [audit-log.md](./spaces/audit-log.md) |
+| `/spaces/:id/invites/:code/revoke` | `POST` | [Invites Management](./spaces/invites-list.md) | Revoke invite code (`CREATE_INVITES`) | [invites-list.md](./spaces/invites-list.md) |
+| `/spaces/:id/analytics` | `GET` | [Space Owner Analytics](./spaces/analytics.md) | Fetch member growth, message, voice, peak hours & retention (`MANAGE_SPACE`) | [analytics.md](./spaces/analytics.md) |
+| `/spaces/:id/members/bulk-roles` | `POST` | [Bulk Member Roles](./spaces/members-bulk-roles.md) | Bulk add/remove roles for up to 100 members (`MANAGE_ROLES`) | [members-bulk-roles.md](./spaces/members-bulk-roles.md) |
+| `/spaces/:id/emojis/upload-url` | `POST` | [Emoji Upload URL](./spaces/emoji-upload-url.md) | Issue S3 presigned POST slot for custom PNG/GIF emoji (`MANAGE_SPACE`) | [emoji-upload-url.md](./spaces/emoji-upload-url.md) |
+| `/spaces/:id/emojis/confirm` | `POST` | [Confirm Custom Emoji](./spaces/emoji-confirm.md) | Validate dimensions (`<=128x128`) & size (`<=256KB`) and register emoji | [emoji-confirm.md](./spaces/emoji-confirm.md) |
+| `/spaces/:id/emojis/:emojiId/delete` | `POST` | [Delete Custom Emoji](./spaces/emoji-delete.md) | Delete custom emoji and backing asset (`MANAGE_SPACE`) | [emoji-delete.md](./spaces/emoji-delete.md) |
+| `/spaces/:id/emojis` | `GET` | [List Custom Emojis](./spaces/emoji-list.md) | Fetch space custom emojis | [emoji-list.md](./spaces/emoji-list.md) |
 | `/health` | `GET` | [Health Check](./spaces/health-and-metrics.md) | MongoDB, Redis, and JWKS readiness probe | [health-and-metrics.md](./spaces/health-and-metrics.md) |
 | `/internal/health` | `GET` | [Internal Health](./spaces/health-and-metrics.md) | JWKS cache telemetry | [health-and-metrics.md](./spaces/health-and-metrics.md) |
 | `/metrics` | `GET` | [Metrics](./spaces/health-and-metrics.md) | Prometheus text exposition placeholder | [health-and-metrics.md](./spaces/health-and-metrics.md) |
