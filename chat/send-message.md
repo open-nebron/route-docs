@@ -194,3 +194,10 @@ curl -i -X POST http://localhost:4003/conversations/e2f7b8a0-1234-5678-9abc-def0
 - For Space text channels (`kind === "channel"`), `parseChannelMentions` also resolves `@role` (matching role members who can view the channel) and `@everyone` (gated by `MENTION_EVERYONE` permission), and emits a WebSocket `space.mention` frame to mentioned users (with `muted` status from `space_mutes`).
 - Resolved `userId`s are stored in `messages.mentions` (`list<uuid>`), indexed in `mentions_by_user`, and returned in `data.mentions`.
 - Emits `chat.message.mentioned` per mentioned member (respecting bidirectional block filters across DMs, groups, and space channels).
+
+---
+
+## Client Formatting & URL Preview Notes
+
+- **Plain UTF-8 persistence**: Message bodies store raw markdown syntax (for example `**bold**`, `*italic*`, `` `code` ``, fenced ` ``` ` code blocks, `~~strike~~`, `> quote`), HTTP/HTTPS URLs, and `:shortcode:` tokens without HTML transformation on the server.
+- **Draft & Compose helpers**: The web composer persists unsent drafts per conversation (`localStorage`), auto-detects HTTP/HTTPS links in the draft to render a dismissible client-side link preview chip prior to sending, and displays full formatting at render time (see [message-rendering.md](./message-rendering.md)).
