@@ -42,6 +42,7 @@ Profile found and returned successfully.
   "dateOfBirth": "1998-05-20",
   "about": "Distributed systems engineer building decentralized tools.",
   "bio": "Building Nebron Core",
+  "link": "https://nebron.app",
   "language": "en",
   "theme": "system",
   "messageRequestPolicy": "known",

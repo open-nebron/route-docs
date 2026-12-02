@@ -31,6 +31,7 @@ All fields are optional, but **at least one field must be provided**. Unknown fi
 | `dateOfBirth` | string | Format `YYYY-MM-DD` | ISO date string implying age $\ge 13$ years old |
 | `about` | string | $\le 2000$ chars, $\le 100$ newlines | Long about-me description. No HTML tags or null bytes allowed. |
 | `bio` | string | $\le 300$ chars | Short tagline/bio. No HTML tags or null bytes allowed. |
+| `link` | string \| null | $\le 200$ chars (`http://` or `https://`) or `null` | Optional profile website URL shown cleanly in profile header |
 | `language` | string | In `SUPPORTED_LANGUAGES` | BCP-47 lowercase language code (e.g. `en`, `hi`, `ta`, `te`, etc.) |
 | `theme` | string | `"light" \| "dark" \| "system"` | User UI theme preference |
 | `messageRequestPolicy` | string | `"everyone" \| "known" \| "nobody"` | Message request policy (default: `"known"`) |
@@ -43,6 +44,7 @@ Example Body:
   "dateOfBirth": "1998-05-20",
   "about": "Distributed systems engineer building high-throughput microservices.",
   "bio": "Building Nebron Core",
+  "link": "https://nebron.app",
   "language": "hi",
   "theme": "dark",
   "messageRequestPolicy": "known"
@@ -64,6 +66,7 @@ Profile updated successfully. Returns full profile shape with computed media URL
   "dateOfBirth": "1998-05-20",
   "about": "Distributed systems engineer building high-throughput microservices.",
   "bio": "Building Nebron Core",
+  "link": "https://nebron.app",
   "language": "hi",
   "theme": "dark",
   "messageRequestPolicy": "known",
