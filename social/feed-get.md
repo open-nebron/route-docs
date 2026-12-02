@@ -41,6 +41,8 @@ Paginated feed posts enriched with `author` (including `verified`) and engagemen
     {
       "id": "674c1a009a1b2c3d4e5f6780",
       "body": "Golden hour #photography",
+      "imageUrl": "https://media.nebron.com/posts/sample.jpg",
+      "blurhash": "L6PZfSi_.AyE_3t7t7R**0o#DgR4",
       "hashtags": ["photography"],
       "likeCount": 42,
       "commentCount": 5,

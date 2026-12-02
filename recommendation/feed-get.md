@@ -30,6 +30,7 @@ Bearer JWT (`RS256`, issued by `auth-service`).
         "id": "66b0...",
         "body": "Designing scalable feed pipelines #engineering",
         "imageUrl": null,
+        "blurhash": null,
         "hashtags": ["engineering"],
         "likeCount": 42,
         "commentCount": 5,
