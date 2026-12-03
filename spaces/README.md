@@ -45,6 +45,7 @@
 - [List Custom Emojis](./emoji-list.md)
 - [Create Space from Template](./from-template.md)
 - [Update Space & Visibility](./space-update.md)
+- [Space Channel Encryption Toggle](./encryption-toggle.md)
 - [Internal Space Voice Participants, Moderation & Leave](../internal/voice-participants.md)
 - [Health & Metrics](./health-and-metrics.md)
 - [Internal Spaces Unread & System Messages](../internal/spaces-unread.md)
