@@ -22,7 +22,11 @@ Ephemeral live chat endpoints (MongoDB TTL `7` days) supporting plain text + `@m
 ```json
 { "body": "Hello @host!" }
 ```
-(`1-200` chars). Fails with `410 stream_ended` if stream is not `live`. Inserts into `live_stream_messages` and emits `core.live.chat` on `nebron.events` (`chat-service` broadcasts `live.chat` to `ws:live:{streamId}`, suppressing blocked senders per socket).
+(`1-200` chars). Fails with `410 stream_ended` if stream is not `live`, `403 muted_in_stream` if the host has muted or blocked the viewer via `/relationships/:userId/mute` or `/block`, or `429 rate_limit_exceeded` beyond 30/min per user per stream. Inserts into `live_stream_messages` and emits `core.live.chat` on `nebron.events` (`chat-service` broadcasts `live.chat` to `ws:live:{streamId}`, suppressing blocked senders per socket).
+
+### Moderation Behavior
+- **Timed / Session Mutes**: Calling `POST /relationships/:userId/mute` (`messages: true`, optional `until`) blocks new chat messages from that viewer (`403 muted_in_stream`) and emits `live.moderation` (`action: "muted"`) to `ws:live:{streamId}` for immediate UI locking.
+- **Stream Bans**: Calling `POST /relationships/:userId/block` blocks stream visibility, watch tokens, and chat, and emits `live.moderation` (`action: "banned"`).
 
 ---
 
