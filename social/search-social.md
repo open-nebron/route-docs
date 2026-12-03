@@ -25,7 +25,7 @@ Searches public non-deleted posts or reels via Meilisearch, automatically exclud
 | Parameter | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `q` | `string` | Yes | `1`–`100` characters | Search query string |
-| `type` | `string` | No | `"posts" \| "reels"` (default `"posts"`) | Target content index |
+| `type` | `string` | No | `"posts" \| "reels" \| "live"` (default `"posts"`) | Target content index or active live streams |
 | `limit` | `integer` | No | `1`–`50` (default `20`) | Maximum number of results |
 
 ---
@@ -92,4 +92,4 @@ Expected response snippet:
 
 ## Client Tab Filters (`/search` & `Cmd+K`)
 
-- Web global search combines this endpoint (`type="posts"` and `type="reels"`) with user search (`GET /users/search`), hashtag lookup (`GET /hashtags/trending`), and public spaces discovery (`GET /spaces/discover`) across tabs: `all`, `users`, `posts`, `reels`, `hashtags`, and `spaces` (`/search?q=<query>&tab=<tab>`).
+- Web global search combines this endpoint (`type="posts"`, `type="reels"`, and `type="live"`) with user search (`GET /users/search`), hashtag lookup (`GET /hashtags/trending`), and public spaces discovery (`GET /spaces/discover`) across tabs: `all`, `live`, `users`, `posts`, `reels`, `hashtags`, and `spaces` (`/search?q=<query>&tab=<tab>`).

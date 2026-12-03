@@ -38,6 +38,17 @@ Live platform telemetry snapshot.
   "activeCalls": 3,
   "messagesLastMinute": 64,
   "signupsLastHour": 5,
+  "liveStreams": {
+    "streamsToday": 4,
+    "streamsThisWeek": 21,
+    "activeStreamsNow": 2,
+    "avgDurationSeconds": 1420,
+    "totalWatchHours": 64.5,
+    "topCategories": [
+      { "category": "talk", "count": 9 },
+      { "category": "music", "count": 6 }
+    ]
+  },
   "timestamp": "2026-11-30T14:40:00.000Z"
 }
 ```

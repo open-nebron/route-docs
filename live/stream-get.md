@@ -29,4 +29,4 @@ Returns `{ stream }` including:
 - `endReason`: `"host_ended" | "livekit_closed" | "max_duration" | "error" | null`
 - `isFollowingHost`: `boolean` (included when authenticated non-host caller)
 - `isMutedInChat`: `boolean` (included when authenticated non-host caller; reflects active `relationships` chat mute/block)
-- `summary`: Finalized metrics (`durationSeconds`, `peakViewerCount`, `chatMessagesCount`, `newFollowersCount`, `heartsCount`, `topSupporter`) populated for ended streams and for the host.
+- `summary`: Finalized metrics (`durationSeconds`, `peakViewerCount`, `chatMessagesCount`, `newFollowersCount`, `heartsCount`, `topSupporter`) populated for ended streams and for the host (also aggregated into creator `/analytics/live`).
