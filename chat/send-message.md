@@ -30,7 +30,9 @@ Sends a direct message within an existing conversation, persists it to ScyllaDB,
 ### Body Parameters
 | Parameter | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `body` | `string` | Yes | 1–4000 characters; no `\u0000` | Text body of the message |
+| `body` | `string \| null` | Plaintext only | 1–4000 characters; no `\u0000` (must be `null` or omitted when `encrypted: true`) | Text body of the message |
+| `encrypted` | `boolean` | No | Default `false`; required `true` when conversation has `encryptionLocked: true` | Marks payload as end-to-end encrypted |
+| `envelope` | `object` | When `encrypted: true` | `{ type: number \| string, ciphertext: string, senderDeviceId?: string, iv?: string }` | Signal Protocol ciphertext envelope |
 
 ### Example Request Body
 ```json
@@ -201,3 +203,13 @@ curl -i -X POST http://localhost:4003/conversations/e2f7b8a0-1234-5678-9abc-def0
 
 - **Plain UTF-8 persistence**: Message bodies store raw markdown syntax (for example `**bold**`, `*italic*`, `` `code` ``, fenced ` ``` ` code blocks, `~~strike~~`, `> quote`), HTTP/HTTPS URLs, and `:shortcode:` tokens without HTML transformation on the server.
 - **Draft & Compose helpers**: The web composer persists unsent drafts per conversation (`localStorage`), auto-detects HTTP/HTTPS links in the draft to render a dismissible client-side link preview chip prior to sending, and displays full formatting at render time (see [message-rendering.md](./message-rendering.md)).
+
+---
+
+## End-to-End Encryption Support (`encrypted: true`, `envelope`)
+
+- When `encrypted: true` and `envelope` are sent (HTTP `POST /conversations/:id/messages` or WebSocket `message.send`):
+  - Server stores `body = null`, `encrypted = true`, `envelope` JSON in ScyllaDB `messages`.
+  - Conversation `encryption_locked` is atomically set to `true` on first encrypted send.
+  - Message is **excluded** from Meilisearch indexing and mention parsing.
+  - Once `encryption_locked` is `true`, plaintext sends (`encrypted !== true`) fail with `403 Forbidden` (`encryption_required`). See [encryption-lock.md](./encryption-lock.md).
