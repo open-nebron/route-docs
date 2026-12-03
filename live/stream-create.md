@@ -21,6 +21,8 @@ Schedules a new live broadcast with either RTMP ingest (OBS / StreamYard) or WHI
 | `title` | string | Yes | Broadcast title (`1-100` characters) |
 | `category` | enum | Yes | `gaming`, `music`, `talk`, `education`, or `other` |
 | `ingestType` | enum | Yes | `rtmp` (OBS / external encoder) or `whip` (browser camera) |
+| `audience` | enum | No | `everyone` (default) or `followers` (follows-only restriction; private accounts always enforce followers) |
+| `thumbnailUrl` | string \| null | No | Optional HTTPS URL or inline image data URL (`<= 250KB`, PNG/JPEG/WebP) |
 
 ---
 

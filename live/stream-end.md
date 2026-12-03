@@ -28,6 +28,25 @@ Supported reasons: `host_ended`, `livekit_closed`, `max_duration`, `error`.
 
 Idempotent if already ended.
 
+After ending, `GET /live/streams/:id` includes the finalized `summary` payload on `stream`:
+
+```json
+{
+  "durationSeconds": 420,
+  "peakViewerCount": 38,
+  "chatMessagesCount": 112,
+  "newFollowersCount": 4,
+  "heartsCount": 89,
+  "topSupporter": {
+    "userId": "u_456",
+    "username": "alex",
+    "name": "Alex",
+    "avatarUrl": null,
+    "hearts": 25
+  }
+}
+```
+
 ---
 
 ## Error Responses
