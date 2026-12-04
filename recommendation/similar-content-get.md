@@ -50,5 +50,7 @@ Bearer JWT (`RS256`, issued by `auth-service`).
 }
 ```
 
+- Excludes items matching the viewer's negative signals (`not_interested`, `show_fewer_like_this`, `mute_author`, or muted topic hashtags).
+- Reranks eligible matches with MMR (`lambda = rec:mmr:lambda`, default `0.65`) so top-1 retains highest cosine similarity while remaining items span diverse creators.
 - Returns `{ "data": [] }` if the source item has no computed embedding (`embeddingDim === 0`), belongs to an unfollowed private account, or belongs to a blocked author.
-- Cached in Redis at `similar:{contentType}:{contentId}:{userId}` for `CACHE_TTL_SECONDS` (`300s`).
+- Cached in Redis at `similar:{contentType}:{contentId}:{userId}` for `CACHE_TTL_SECONDS` (`600s`).

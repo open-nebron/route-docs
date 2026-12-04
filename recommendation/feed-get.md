@@ -1,6 +1,6 @@
 # Get Personalized Feed Recommendations
 
-Returns a personalized blended feed using **Ranking v2** (multi-signal blend: `0.35 × velocity + 0.25 × quality + 0.20 × affinity + 0.15 × recency + 0.05 × exploration`) or trending fallback for cold-start users, while enforcing B2 private account and block filters and logging exposures to Redis stream `rec:exposures`.
+Returns a personalized blended feed using **Ranking v2** (multi-signal blend: `0.32 × velocity + 0.23 × quality + 0.25 × affinity + 0.15 × recency + 0.05 × exploration`) or trending fallback for cold-start users, while enforcing B2 private account and block filters and logging exposures to Redis stream `rec:exposures`.
 
 ## Endpoint
 `GET /recommendations/feed`
@@ -66,8 +66,10 @@ Bearer JWT (`RS256`, issued by `auth-service`).
 ### Cold-Start Fallback
 When a user has fewer than `COLD_START_THRESHOLD` (default `5`) interactions in the last 30 days, has no computed affinity yet, or pools return fewer than `5` candidates, trending public content is returned with `"reason": "trending"` and `"isColdStart": true` (cached 600s).
 
-### Caching & Pagination Notes
-- Warm responses are cached in Redis at `feed:{userId}:{cursor || 'first'}` for `CACHE_TTL_SECONDS` (`300s`).
+### Caching, Headers & Pagination Notes
+- Response includes `Cache-Control: private, max-age=60, stale-while-revalidate=300` and `X-Rec-Variant` (`v2` or `<experimentKey>:<variantKey>`).
+- Authenticated admin requests (`isAdmin: true` or `role: "admin"`) also receive `X-Rec-Cache: hit | miss` and `X-Rec-Debug: admin`.
+- Warm responses are cached in Redis at `feed:{userId}:{cursor || 'first'}` for `CACHE_TTL_SECONDS` (`600s`).
 - Cursor pagination uses offset-based cursors (`{ offset, lastSeenId, pool }`). New content arriving between page fetches may shift offsets.
 
 ### 503 Service Unavailable
