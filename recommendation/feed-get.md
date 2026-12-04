@@ -1,6 +1,6 @@
 # Get Personalized Feed Recommendations
 
-Returns a personalized blended feed (`following` 40%, `similar_interest` 30%, `trending` 20%, `discovery` 10%) or trending fallback for cold-start users, while enforcing B2 private account and block filters.
+Returns a personalized blended feed using **Ranking v2** (multi-signal blend: `0.35 × velocity + 0.25 × quality + 0.20 × affinity + 0.15 × recency + 0.05 × exploration`) or trending fallback for cold-start users, while enforcing B2 private account and block filters and logging exposures to Redis stream `rec:exposures`.
 
 ## Endpoint
 `GET /recommendations/feed`
@@ -45,8 +45,16 @@ Bearer JWT (`RS256`, issued by `auth-service`).
           "verified": true
         }
       },
-      "score": 2.41,
-      "reason": "similar_interest"
+      "score": 0.6842,
+      "reason": "similar_interest",
+      "scoreBreakdown": {
+        "velocity": 0.42,
+        "quality": 1.0,
+        "affinity": 0.6,
+        "recency": 0.92,
+        "exploration": 0
+      },
+      "reasonLabel": null
     }
   ],
   "hasMore": true,
