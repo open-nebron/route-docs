@@ -54,7 +54,7 @@ Bearer JWT (`RS256`, issued by `auth-service`).
         "recency": 0.92,
         "exploration": 0
       },
-      "reasonLabel": null
+      "reasonLabel": "Because you liked similar content"
     }
   ],
   "hasMore": true,
