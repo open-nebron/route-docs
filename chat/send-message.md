@@ -30,9 +30,11 @@ Sends a direct message within an existing conversation, persists it to ScyllaDB,
 ### Body Parameters
 | Parameter | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `body` | `string \| null` | Plaintext only | 1–4000 characters; no `\u0000` (must be `null` or omitted when `encrypted: true`) | Text body of the message |
-| `encrypted` | `boolean` | No | Default `false`; required `true` when conversation has `encryptionLocked: true` | Marks payload as end-to-end encrypted |
+| `body` | `string \| null` | Plaintext / partial only | 1–4000 characters; no `\u0000` (must be `null` or omitted when `encryptionStatus: 'encrypted'`) | Text body of the message |
+| `encrypted` | `boolean` | No | Default `false`; required `true` when recipient(s) have published keys | Marks payload as end-to-end encrypted |
 | `envelope` | `object` | When `encrypted: true` | `{ type: number \| string, ciphertext: string, senderDeviceId?: string, iv?: string }` | Signal Protocol ciphertext envelope |
+| `recipientEncryption` | `array` | Partial groups/channels | `Array<{ userId: string, encrypted: boolean }>` | Tracks which recipients received ciphertext vs degraded plaintext fallback |
+| `encryptionFallback` | `string` | No | `'encrypt_error'` | Explicit rare client fallback when Signal encryption throws locally |
 
 ### Example Request Body
 ```json
@@ -206,10 +208,12 @@ curl -i -X POST http://localhost:4003/conversations/e2f7b8a0-1234-5678-9abc-def0
 
 ---
 
-## End-to-End Encryption Support (`encrypted: true`, `envelope`)
+## End-to-End Encryption Support (`encrypted: true`, `encryptionStatus`)
 
-- When `encrypted: true` and `envelope` are sent (HTTP `POST /conversations/:id/messages` or WebSocket `message.send`):
-  - Server stores `body = null`, `encrypted = true`, `envelope` JSON in ScyllaDB `messages`.
-  - Conversation `encryption_locked` is atomically set to `true` on first encrypted send.
-  - Message is **excluded** from Meilisearch indexing and mention parsing.
-  - Once `encryption_locked` is `true`, plaintext sends (`encrypted !== true`) fail with `403 Forbidden` (`encryption_required`). See [encryption-lock.md](./encryption-lock.md).
+- E2E encryption is **default-on** for all `direct`, `group`, and Space `text` (`channel`) conversations:
+  - When recipients have published E2E device keys in `core-backend` (`/internal/keys/status`):
+    - Client must send `encrypted: true` with `envelope` / `envelopes`. Plaintext sends are rejected with `403 Forbidden` (`encryption_required`).
+    - Server stores `body = null`, `encrypted = true`, `encryption_status = 'encrypted'`, and excludes the message from Meilisearch indexing.
+  - **Degraded Fallback (`encryptionStatus: 'plaintext'` / `'partial'`)**:
+    - If a DM peer has no published keys, plaintext is accepted with `encryption_status = 'plaintext'` and logged (`recipient_no_keys:{senderId}:{peerId}`).
+    - In groups/text channels where some members have keys and others lack keys, the client sends ciphertext for keyed members plus `body` and `recipientEncryption` (`encryption_status = 'partial'`). Both historical `NULL` and degraded `'plaintext'` rows remain readable cleanly. See [e2e-default-on.md](./e2e-default-on.md) and [encryption-lock.md](./encryption-lock.md).
