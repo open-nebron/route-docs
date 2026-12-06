@@ -79,6 +79,8 @@ Schedule created and returned.
 | `400` | `validation_error` | Missing `dayOfWeek`/`dayOfMonth`, invalid `HH:00`, invalid timezone, or invalid email |
 | `400` | `schedule_limit_reached` | User already has 3 active schedules |
 | `401` | `invalid_token` | Missing, expired, or invalid JWT token |
+| `403` | `private_account_no_analytics` | Account has `isPrivate: true` |
+| `403` | `creator_studio_disabled` | Account has `enableCreatorStudio: false` |
 
 ---
 

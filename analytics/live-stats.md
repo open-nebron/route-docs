@@ -69,3 +69,13 @@ Returns live broadcast performance metrics across the authenticated host's live 
   ]
 }
 ```
+
+---
+
+## Error Responses
+
+| Status | Error Code | When It Fires |
+|---|---|---|
+| `401` | `invalid_token` | Missing, expired, or invalid JWT token |
+| `403` | `private_account_no_analytics` | Account has `isPrivate: true` |
+| `403` | `creator_studio_disabled` | Account has `enableCreatorStudio: false` |

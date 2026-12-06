@@ -83,6 +83,8 @@ Engagement depth breakdown and top commenters.
 | `400` | `validation_error` | Invalid `contentType` or `contentId` ObjectId |
 | `401` | `invalid_token` | Missing, expired, or invalid JWT token |
 | `403` | `forbidden` | Caller does not own the target content |
+| `403` | `private_account_no_analytics` | Account has `isPrivate: true` |
+| `403` | `creator_studio_disabled` | Account has `enableCreatorStudio: false` |
 | `404` | `not_found` | Content does not exist |
 | `429` | `rate_limit_exceeded` | Exceeded 120 requests per minute |
 

@@ -60,6 +60,8 @@ Object containing `schedules` array of configured schedules.
 | Status | Error Code | When It Fires |
 |---|---|---|
 | `401` | `invalid_token` | Missing, expired, or invalid JWT token |
+| `403` | `private_account_no_analytics` | Account has `isPrivate: true` |
+| `403` | `creator_studio_disabled` | Account has `enableCreatorStudio: false` |
 
 ---
 

@@ -61,6 +61,8 @@ Hourly and weekday follower activity plus peak window.
 |---|---|---|
 | `400` | `validation_error` | Invalid `period` or date range |
 | `401` | `invalid_token` | Missing, expired, or invalid JWT token |
+| `403` | `private_account_no_analytics` | Account has `isPrivate: true` |
+| `403` | `creator_studio_disabled` | Account has `enableCreatorStudio: false` |
 | `429` | `rate_limit_exceeded` | Exceeded 60 requests per minute |
 
 ---

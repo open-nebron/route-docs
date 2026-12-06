@@ -81,6 +81,8 @@ Updated schedule object.
 | `400` | `schedule_limit_reached` | Re-activating exceeds 3 active schedules |
 | `401` | `invalid_token` | Missing, expired, or invalid JWT token |
 | `403` | `forbidden` | Caller does not own the schedule |
+| `403` | `private_account_no_analytics` | Account has `isPrivate: true` |
+| `403` | `creator_studio_disabled` | Account has `enableCreatorStudio: false` |
 | `404` | `not_found` | Schedule does not exist |
 
 ---
