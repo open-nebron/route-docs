@@ -173,6 +173,15 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/internal/content/batch` | `POST` | [Content Batch](./internal/content-batch.md) | Batch lookup of posts and reels with `isPrivate` flags | [content-batch.md](./internal/content-batch.md) |
 | `/internal/users/batch` | `POST` | [Users Batch](./internal/users-batch.md) | Batch lookup of user profile summaries | [users-batch.md](./internal/users-batch.md) |
 | `/internal/trending` | `POST` | [Internal Trending](./internal/trending.md) | Trending public posts and reels for recommendation fallback/blend | [trending.md](./internal/trending.md) |
+| `/internal/users/follower-ids` | `POST` | [Follower IDs](./internal/users-follower-ids.md) | List follower IDs for live notification fanout (`INTERNAL_TOKEN`) | [users-follower-ids.md](./internal/users-follower-ids.md) |
+| `/internal/users/emails` | `POST` | [Lookup User Emails](./internal/users-emails.md) | Batch lookup user emails by userIds on `auth-service:4001` (`INTERNAL_TOKEN`) | [users-emails.md](./internal/users-emails.md) |
+| `/internal/conversations/:conversationId` | `GET` | [Bot Chat Internals](./internal/chat-bot.md) | Resolve channel `encryptionLocked`, `spaceId`, and `memberIds` on `chat-service:4003` (`INTERNAL_TOKEN`) | [chat-bot.md](./internal/chat-bot.md) |
+| `/internal/bot/channels/:conversationId/messages` | `POST` | [Bot Chat Internals](./internal/chat-bot.md) | Send public/ephemeral bot message on `chat-service:4003` (`INTERNAL_TOKEN`) | [chat-bot.md](./internal/chat-bot.md) |
+| `/internal/bot/channels/:conversationId/messages/:messageId` | `PATCH` | [Bot Chat Internals](./internal/chat-bot.md) | Edit bot message on `chat-service:4003` (`INTERNAL_TOKEN`) | [chat-bot.md](./internal/chat-bot.md) |
+| `/internal/bot/channels/:conversationId/typing` | `POST` | [Bot Chat Internals](./internal/chat-bot.md) | Emit bot `typing.update` on `chat-service:4003` (`INTERNAL_TOKEN`) | [chat-bot.md](./internal/chat-bot.md) |
+| `/internal/bot/modals` | `POST` | [Bot Chat Internals](./internal/chat-bot.md) | Deliver `bot.modal.open` exclusively to `ws:user:{id}` (`INTERNAL_TOKEN`) | [chat-bot.md](./internal/chat-bot.md) |
+| `/internal/spaces/:id/bots` | `POST` | [Internal Space Bots](./internal/spaces-bots.md) | Install bot into Space and return `encryptionEnabled` (`INTERNAL_TOKEN`) | [spaces-bots.md](./internal/spaces-bots.md) |
+| `/internal/spaces/:id/members/:userId/roles/:roleId` | `PUT` | [Internal Space Bots](./internal/spaces-bots.md) | Assign Space member role on behalf of bot (`INTERNAL_TOKEN`) | [spaces-bots.md](./internal/spaces-bots.md) |
 
 ---
 
@@ -302,6 +311,7 @@ Port: `4005` | Base URL: `http://localhost:4005`
 | `/spaces/:id/emojis/confirm` | `POST` | [Confirm Custom Emoji](./spaces/emoji-confirm.md) | Validate dimensions (`<=128x128`) & size (`<=256KB`) and register emoji | [emoji-confirm.md](./spaces/emoji-confirm.md) |
 | `/spaces/:id/emojis/:emojiId/delete` | `POST` | [Delete Custom Emoji](./spaces/emoji-delete.md) | Delete custom emoji and backing asset (`MANAGE_SPACE`) | [emoji-delete.md](./spaces/emoji-delete.md) |
 | `/spaces/:id/emojis` | `GET` | [List Custom Emojis](./spaces/emoji-list.md) | Fetch space custom emojis | [emoji-list.md](./spaces/emoji-list.md) |
+| `/spaces/:id/bots` | `GET` | [List Installed Bots](./spaces/bots.md) | List installed bots in a space with encryption state | [bots.md](./spaces/bots.md) |
 | `/health` | `GET` | [Health Check](./spaces/health-and-metrics.md) | MongoDB, Redis, and JWKS readiness probe | [health-and-metrics.md](./spaces/health-and-metrics.md) |
 | `/internal/health` | `GET` | [Internal Health](./spaces/health-and-metrics.md) | JWKS cache telemetry | [health-and-metrics.md](./spaces/health-and-metrics.md) |
 | `/metrics` | `GET` | [Metrics](./spaces/health-and-metrics.md) | Prometheus text exposition placeholder | [health-and-metrics.md](./spaces/health-and-metrics.md) |
@@ -324,4 +334,57 @@ Port: `4006` | Base URL: `http://localhost:4006` | [Overview](./recommendation/R
 | `Integration` | `Guide` | [Web Integration](./recommendation/integration.md) | Frontend hooks, fallback behavior, and server-side admin proxy | [integration.md](./recommendation/integration.md) |
 | `/health` | `GET` | [Service Health](./recommendation/service-health.md) | MongoDB, Redis, JWKS, core-api, and active embeddings provider probe | [service-health.md](./recommendation/service-health.md) |
 | `/docs` | `GET` | Swagger UI | Interactive OpenAPI 3.1 documentation | OpenAPI |
+
+---
+
+### Notifications Service (`notifications-service`)
+Port: `4008` | Base URL: `http://localhost:4008` | [Overview](./notifications/README.md)
+
+| Route | Method | Title | Description | Documentation |
+|---|---|---|---|---|
+| `/notifications` | `GET` | [List Notifications](./notifications/notifications.md) | Paginated notifications (`limit` 1–50, `before`) | [notifications.md](./notifications/notifications.md) |
+| `/notifications/unread-count` | `GET` | [Unread Count](./notifications/notifications.md) | Count unread notifications for current user | [notifications.md](./notifications/notifications.md) |
+| `/notifications/read-all` | `PATCH` | [Mark All Read](./notifications/notifications.md) | Mark all user notifications read | [notifications.md](./notifications/notifications.md) |
+| `/notifications/:id/read` | `PATCH` | [Mark Notification Read](./notifications/notifications.md) | Mark single notification read | [notifications.md](./notifications/notifications.md) |
+| `/preferences` | `GET`, `PATCH` | [Notification Preferences](./notifications/preferences.md) | Read/update `emailDigest`, `pushEnabled`, and `mutedTypes` | [preferences.md](./notifications/preferences.md) |
+| `/push/vapid-public-key` | `GET` | [VAPID Public Key](./notifications/push.md) | Browser Web Push VAPID public key | [push.md](./notifications/push.md) |
+| `/push/subscribe` | `POST`, `DELETE` | [Browser Web Push](./notifications/push.md) | Register/remove browser Web Push subscription | [push.md](./notifications/push.md) |
+| `/notifications/mobile/subscribe` | `POST`, `DELETE` | [Mobile Expo Push](./notifications/push.md) | Register/remove Expo Push device token (`ios`/`android`) | [push.md](./notifications/push.md) |
+| `/health` | `GET` | [Service Health](./notifications/health.md) | MongoDB, Redis, and JWKS readiness probe | [health.md](./notifications/health.md) |
+
+---
+
+### Bot & App Platform (`bot-gateway`, `bot-dashboard`)
+Gateway Port: `4009` | Base URL: `http://localhost:4009` | Dashboard Port: `3001` (`http://localhost:3001`) | [Overview](./bots/README.md)
+
+| Route | Method | Title | Description | Documentation |
+|---|---|---|---|---|
+| `/bots` | `POST`, `GET` | [Create / List Bots](./bots/bots-crud.md) | Create bot app (`name`, `description`, `avatarUrl`, `flags`) or list owned/team bots | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id` | `GET`, `PATCH` | [Get / Update Bot](./bots/bots-crud.md) | Public bot profile (`isBot: true`) or update profile & intent flags | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id/manage` | `GET` | [Manage Bot Detail](./bots/bots-crud.md) | Full management payload for owner or team members | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id/token/regenerate` | `POST` | [Regenerate Bot Token](./bots/bots-crud.md) | Rotate SHA-256 hashed token and return plaintext once | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id/install` | `POST` | [Install Bot](./bots/bots-crud.md) | Install bot into a Space or User DM with BigInt permissions | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id/commands` | `PUT`, `GET` | [Bot Slash Commands](./bots/bots-crud.md) | Register/list slash commands (up to 5 typed options) | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id/commands/:name` | `DELETE` | [Delete Slash Command](./bots/bots-crud.md) | Remove registered slash command (`204 No Content`) | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id/webhook` | `PUT` | [Set Bot Webhook](./bots/bots-crud.md) | Configure offline webhook fallback URL and signing secret | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id/team` | `POST` | [Add Team Member](./bots/bots-crud.md) | Add bot co-maintainer by `userId` or `username` | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id/team/:memberId` | `DELETE` | [Remove Team Member](./bots/bots-crud.md) | Remove co-maintainer from bot team | [bots-crud.md](./bots/bots-crud.md) |
+| `/bots/:id/analytics` | `GET` | [Bot Analytics](./bots/bots-crud.md) | Message count, API call count, WS online status & uptime | [bots-crud.md](./bots/bots-crud.md) |
+| `/oauth2/authorize` | `GET` | [OAuth2 Authorize](./bots/oauth2.md) | Build install URL and mint 10-minute auth code (`scope=bot+applications.commands`) | [oauth2.md](./bots/oauth2.md) |
+| `/oauth2/token` | `POST` | [OAuth2 Token](./bots/oauth2.md) | Exchange auth code or `client_credentials` for Bearer `bot_token` | [oauth2.md](./bots/oauth2.md) |
+| `/channels/:id/messages` | `POST` | [Bot Send Message](./bots/rest-api.md) | Send message with `content`, `embeds`, `components` (`SEND_MESSAGES`, 50/s bucket) | [rest-api.md](./bots/rest-api.md) |
+| `/channels/:id/messages/:msgId` | `PATCH` | [Bot Edit Message](./bots/rest-api.md) | Edit own bot message (`SEND_MESSAGES`) | [rest-api.md](./bots/rest-api.md) |
+| `/channels/:id/messages/:msgId` | `DELETE` | [Bot Delete Message](./bots/rest-api.md) | Delete channel message (`MANAGE_MESSAGES`) | [rest-api.md](./bots/rest-api.md) |
+| `/spaces/:id/members/:userId/roles/:roleId` | `PUT` | [Bot Assign Role](./bots/rest-api.md) | Add Space role to user (`MANAGE_ROLES`) | [rest-api.md](./bots/rest-api.md) |
+| `/channels/:id/typing` | `POST` | [Bot Typing Indicator](./bots/rest-api.md) | Emit bot typing indicator (`SEND_MESSAGES`) | [rest-api.md](./bots/rest-api.md) |
+| `/gateway/info` | `GET` | [Gateway Info](./bots/gateway-ws.md) | Discovery metadata, heartbeat interval/timeout, opcodes & intents | [gateway-ws.md](./bots/gateway-ws.md) |
+| `/gateway` | `GET` (WS) | [WebSocket Gateway](./bots/gateway-ws.md) | Sharded WS gateway (`Authorization: Bot <token>`, `120 events/min`, E2E guard) | [gateway-ws.md](./bots/gateway-ws.md) |
+| `/gateway/webhook` | `PUT` | [Gateway Webhook Setup](./bots/bots-crud.md) | Set/clear webhook fallback using Bot token auth | [bots-crud.md](./bots/bots-crud.md) |
+| `/gateway/commands` | `PUT` | [Gateway Command Register](./bots/bots-crud.md) | Register slash command using Bot token auth | [bots-crud.md](./bots/bots-crud.md) |
+| `/channels/:id/commands` | `GET` | [List Channel Commands](./bots/interactions.md) | Fetch installed bot commands for autocomplete (empty if E2E-locked) | [interactions.md](./bots/interactions.md) |
+| `/bot-gateway/interactions`, `/interactions` | `POST` | [Dispatch Interaction](./bots/interactions.md) | Route button/select/slash-command/modal submit to owning bot | [interactions.md](./bots/interactions.md) |
+| `/interactions/:id/:token/callback` | `POST` | [Interaction Callback](./bots/interactions.md) | Fulfill interaction via one-time token (public/ephemeral message or modal) | [interactions.md](./bots/interactions.md) |
+| `/interactions/:id/reply` | `POST` | [Interaction Bot Reply](./bots/interactions.md) | Fulfill interaction using `Authorization: Bot <token>` | [interactions.md](./bots/interactions.md) |
+| `/health` | `GET` | [Health Check](./bots/README.md) | MongoDB, Redis, and JWKS readiness probe | [README.md](./bots/README.md) |
+| Dashboard (`3001`) & `/bots/authorize/[clientId]` | `UI` | [Dashboard & Platform UI](./bots/client-ui.md) | Developer Dashboard, OAuth2 install page, `[BOT]` badges & component rendering | [client-ui.md](./bots/client-ui.md) |
 
