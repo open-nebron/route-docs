@@ -421,3 +421,28 @@ When a message frame fails validation, is rate limited, or causes an error witho
   }
 }
 ```
+
+---
+
+## 7. Bot Platform Frames (`ephemeral` & `bot.modal.open`)
+
+- **Ephemeral `message.new`**: Sent only to `ws:user:{targetUserId}` (never broadcast to `ws:conv:{conversationId}` or persisted in shared channel history) with `payload.ephemeral: true` and `payload.message.isBot: true`.
+- **`message.edited`**: Emitted on `ws:conv:{conversationId}` when a bot edits a message via `PATCH /internal/bot/channels/:conversationId/messages/:messageId`.
+- **`bot.modal.open`**: Published to `ws:user:{targetUserId}` when a bot responds to an interaction with `type: "modal"`:
+```json
+{
+  "type": "bot.modal.open",
+  "payload": {
+    "targetUserId": "11111111-1111-4111-8111-111111111111",
+    "interactionId": "...",
+    "botId": "67...",
+    "botName": "SupportBot",
+    "conversationId": "e4f8a61b-90a3-5c24-9b2f-7848df74f07a",
+    "customId": "feedback_modal",
+    "title": "Submit Feedback",
+    "fields": [
+      { "customId": "details", "label": "Details", "style": "paragraph", "required": true }
+    ]
+  }
+}
+```

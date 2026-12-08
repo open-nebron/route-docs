@@ -46,6 +46,8 @@
 - [Create Space from Template](./from-template.md)
 - [Update Space & Visibility](./space-update.md)
 - [Space Channel Encryption Toggle](./encryption-toggle.md)
+- [List Installed Bots](./bots.md)
+- [Internal Space Bot Install & Roles](../internal/spaces-bots.md)
 - [Internal Space Voice Participants, Moderation & Leave](../internal/voice-participants.md)
 - [Health & Metrics](./health-and-metrics.md)
 - [Internal Spaces Unread & System Messages](../internal/spaces-unread.md)
