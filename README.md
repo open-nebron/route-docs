@@ -68,6 +68,7 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/comments/:id/reactions` | `GET` | [Get Comment Reactions](./social/comment-reactions-get.md) | Aggregated reaction summary (120/min) | [comment-reactions-get.md](./social/comment-reactions-get.md) |
 | `/posts/:id/save` | `POST` | [Save Post](./social/post-save.md) | Bookmark a post (idempotent) | [post-save.md](./social/post-save.md) |
 | `/posts/:id/save` | `DELETE` | [Unsave Post](./social/post-unsave.md) | Remove post bookmark | [post-unsave.md](./social/post-unsave.md) |
+| `/reels/:id` | `GET` | [Get Single Reel](./social/reel-get-by-id.md) | Fetch single enriched reel enforcing block & private-account checks | [reel-get-by-id.md](./social/reel-get-by-id.md) |
 | `/reels/:id/save` | `POST` | [Save Reel](./social/reel-save.md) | Bookmark a reel (idempotent) | [reel-save.md](./social/reel-save.md) |
 | `/reels/:id/save` | `DELETE` | [Unsave Reel](./social/reel-unsave.md) | Remove reel bookmark | [reel-unsave.md](./social/reel-unsave.md) |
 | `/comments/:id/save` | `POST` | [Save Comment](./social/comment-save.md) | Bookmark a comment (idempotent) | [comment-save.md](./social/comment-save.md) |
@@ -87,6 +88,7 @@ Port: `4002` | Base URL: `http://localhost:4002`
 | `/users/me/follow-requests/:id` | `DELETE` | [Withdraw Follow Request](./social/follow-request-withdraw.md) | Withdraw own pending outgoing follow request | [follow-request-withdraw.md](./social/follow-request-withdraw.md) |
 | — | `Guide` | [Privacy Model](./social/privacy-model.md) | Canonical reference for private accounts, visibility rules, and `403 private_account` | [privacy-model.md](./social/privacy-model.md) |
 | — | `Guide` | [Follow Button Flow](./social/follow-button-flow.md) | Frontend `FollowButton` state machine and WebSocket sync | [follow-button-flow.md](./social/follow-button-flow.md) |
+| — | `Guide` | [Client Routes & Share Flow](./social/client-navigation-and-share.md) | Web/Mobile `/reels/[id]`, invite deep links, In-App Share popup & chat link cards | [client-navigation-and-share.md](./social/client-navigation-and-share.md) |
 | `/explore/trending` | `GET` | [Explore Trending Content](./social/explore-trending.md) | Trending posts/reels ranked by engagement velocity | [explore-trending.md](./social/explore-trending.md) |
 | `/users/:userId/stats` | `GET` | [Get User Public Stats](./social/user-stats-public.md) | Aggregate public user stats respecting privacy/blocks | [user-stats-public.md](./social/user-stats-public.md) |
 | `/users/me/stats` | `GET` | [Get My Stats](./social/user-stats-me.md) | Aggregate public + private user stats | [user-stats-me.md](./social/user-stats-me.md) |

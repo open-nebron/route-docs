@@ -84,6 +84,13 @@ Expected response snippet:
 
 - [Record Impression](../analytics/analytics-impression.md)
 - [Get Content Traffic Attribution](../analytics/analytics-traffic.md)
+- [Client Navigation, Deep Links & In-App Share Flow](./client-navigation-and-share.md)
+
+---
+
+## Client Origin Normalization
+
+If `WEB_PUBLIC_URL` in `core-api` defaults to a local development origin (`localhost` / `127.0.0.1`), `mobile-app` (`normalizeShareUrl` in `src/lib/share-utils.ts`) and `web-frontend` (`normalizeShareUrl` in `lib/share-utils.ts`) rewrite the returned `url` origin to the active public gateway / browser origin before sending in-app, copying, or invoking OS external share.
 
 ---
 
