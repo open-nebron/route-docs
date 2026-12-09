@@ -43,6 +43,7 @@
 - [Confirm Custom Emoji](./emoji-confirm.md)
 - [Delete Custom Emoji](./emoji-delete.md)
 - [List Custom Emojis](./emoji-list.md)
+- [Upload Space Icon / Banner Asset](./assets-upload-url.md)
 - [Create Space from Template](./from-template.md)
 - [Update Space & Visibility](./space-update.md)
 - [Space Channel Encryption Toggle](./encryption-toggle.md)
