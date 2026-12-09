@@ -311,6 +311,7 @@ Port: `4005` | Base URL: `http://localhost:4005`
 | `/spaces/:id/emojis/confirm` | `POST` | [Confirm Custom Emoji](./spaces/emoji-confirm.md) | Validate dimensions (`<=128x128`) & size (`<=256KB`) and register emoji | [emoji-confirm.md](./spaces/emoji-confirm.md) |
 | `/spaces/:id/emojis/:emojiId/delete` | `POST` | [Delete Custom Emoji](./spaces/emoji-delete.md) | Delete custom emoji and backing asset (`MANAGE_SPACE`) | [emoji-delete.md](./spaces/emoji-delete.md) |
 | `/spaces/:id/emojis` | `GET` | [List Custom Emojis](./spaces/emoji-list.md) | Fetch space custom emojis | [emoji-list.md](./spaces/emoji-list.md) |
+| `/spaces/:id/assets/upload-url` | `POST` | [Upload Space Asset](./spaces/assets-upload-url.md) | Issue S3 presigned POST slot for Space icon or banner (`MANAGE_SPACE`) | [assets-upload-url.md](./spaces/assets-upload-url.md) |
 | `/spaces/:id/bots` | `GET` | [List Installed Bots](./spaces/bots.md) | List installed bots in a space with encryption state | [bots.md](./spaces/bots.md) |
 | `/health` | `GET` | [Health Check](./spaces/health-and-metrics.md) | MongoDB, Redis, and JWKS readiness probe | [health-and-metrics.md](./spaces/health-and-metrics.md) |
 | `/internal/health` | `GET` | [Internal Health](./spaces/health-and-metrics.md) | JWKS cache telemetry | [health-and-metrics.md](./spaces/health-and-metrics.md) |
